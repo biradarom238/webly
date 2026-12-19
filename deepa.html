@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEEPA Kirana Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f3;color:#183b2c}
+header{background:#075b3d;color:white;padding:25px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:30px;font-weight:bold;color:#ffc928}
+header p{margin:5px 0}
+.hero{background:#e4f2e9;padding:35px 7%;text-align:center}
+.hero h1{font-size:36px;margin:0 0 10px}
+main{max-width:1100px;margin:30px auto;padding:0 18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+input,select{padding:13px;border:1px solid #ccc;border-radius:9px;font-size:16px}
+#search{flex:1;min-width:180px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px}
+.product,.cart{background:white;border:1px solid #e0e5df;border-radius:14px;padding:18px}
+.emoji{font-size:42px}
+.product h3{margin:10px 0 5px}
+.price{font-weight:bold;color:#087447;font-size:19px}
+button{border:0;border-radius:8px;padding:11px 15px;background:#1645df;color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.85}
+.product button{width:100%;margin-top:12px}
+.cart{margin-top:30px}
+.cart h2{margin-top:0}
+.cartrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.remove{background:#b52b2b;padding:5px 9px}
+.order{background:#087447;width:100%;padding:15px;font-size:17px;margin-top:15px}
+footer{text-align:center;background:#075b3d;color:white;padding:25px;margin-top:45px}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">DEEPA</div>
+  <p>Kirana and General Store</p>
+ </div>
+ <div>Fresh groceries for your home 🛒</div>
+</header>
+
+<section class="hero">
+ <h1>Your neighbourhood store, online!</h1>
+ <p>Choose your groceries and send your order directly to us.</p>
+</section>
+
+<main>
+ <h2>Our Products</h2>
+ <div class="tools">
+  <input id="search" placeholder="Search products..." oninput="showProducts()">
+  <select id="category" onchange="showProducts()">
+   <option value="All">All categories</option>
+   <option>Groceries</option>
+   <option>Snacks</option>
+   <option>Beverages</option>
+   <option>Dairy</option>
+  </select>
+ </div>
+
+ <div class="products" id="products"></div>
+
+ <section class="cart">
+  <h2>🛒 Your Shopping Cart</h2>
+  <div id="cartItems">Your cart is empty.</div>
+  <h3>Total: ₹<span id="total">0</span></h3>
+  <button class="order" onclick="orderNow()">Order on WhatsApp</button>
+ </section>
+</main>
+
+<footer>
+ <h2>DEEPA Kirana Store</h2>
+ <p>Thank you for shopping with us!</p>
+</footer>
+
+<script>
+const products=[
+ {name:"Rice (1 kg)",price:65,cat:"Groceries",emoji:"🍚"},
+ {name:"Wheat Flour (1 kg)",price:48,cat:"Groceries",emoji:"🌾"},
+ {name:"Sugar (1 kg)",price:45,cat:"Groceries",emoji:"🍬"},
+ {name:"Cooking Oil (1 L)",price:145,cat:"Groceries",emoji:"🫗"},
+ {name:"Potato Chips",price:20,cat:"Snacks",emoji:"🥔"},
+ {name:"Biscuits",price:30,cat:"Snacks",emoji:"🍪"},
+ {name:"Chocolate",price:40,cat:"Snacks",emoji:"🍫"},
+ {name:"Fruit Juice",price:35,cat:"Beverages",emoji:"🧃"},
+ {name:"Milk (1 L)",price:60,cat:"Dairy",emoji:"🥛"},
+ {name:"Butter",price:55,cat:"Dairy",emoji:"🧈"}
+];
+
+let cart=[];
+
+function showProducts(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const c=document.getElementById("category").value;
+ const list=products.filter(p=>
+  p.name.toLowerCase().includes(q)&&(c==="All"||p.cat===c)
+ );
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <div class="product">
+  <div class="emoji">${p.emoji}</div>
+  <h3>${p.name}</h3>
+  <p>${p.cat}</p>
+  <div class="price">₹${p.price}</div>
+  <button onclick="addToCart('${p.name}')">Add to cart +</button>
+ </div>`).join("")||"<p>No products found.</p>";
+}
+
+function addToCart(name){
+ let item=cart.find(p=>p.name===name);
+ if(item)item.qty++;
+ else cart.push({...products.find(p=>p.name===name),qty:1});
+ showCart();
+}
+
+function changeQty(name,amount){
+ let item=cart.find(p=>p.name===name);
+ if(item)item.qty+=amount;
+ cart=cart.filter(p=>p.qty>0);
+ showCart();
+}
+
+function showCart(){
+ let total=0;
+ document.getElementById("cartItems").innerHTML=cart.length?
+ cart.map(p=>{
+  total+=p.price*p.qty;
+  return `<div class="cartrow">
+  <span>${p.name} × ${p.qty}</span>
+  <span>₹${p.price*p.qty}
+  <button onclick="changeQty('${p.name}',-1)">−</button>
+  <button onclick="changeQty('${p.name}',1)">+</button>
+  </span></div>`;
+ }).join(""):"Your cart is empty.";
+ document.getElementById("total").textContent=total;
+}
+
+function orderNow(){
+ if(!cart.length){alert("Please add products first!");return;}
+ let message="Hello DEEPA Store! I would like to order:\n";
+ cart.forEach(p=>message+=`${p.name} x ${p.qty} = ₹${p.price*p.qty}\n`);
+ message+="Total: ₹"+cart.reduce((s,p)=>s+p.price*p.qty,0);
+ // Replace this number with the store's WhatsApp number.
+ let phone="919999999999";
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+
+showProducts();
+showCart();
+</script>
+</body>
+</html>

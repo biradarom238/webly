@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Webly: websites for local businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--cobalt:#2740E8;--sun:#FFB627;--ink:#0E1330;--bg:#F7F8FF;--card:#FFFFFF;--line:#D9DEF5;--muted:#4F5780;--accent:#2740E8;--soft:#E9ECFF;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#EEF0FF;--bg:#0B0E24;--card:#141939;--line:#2A3166;--muted:#A7AEDB;--accent:#8EA0FF;--soft:#1A2050;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#EEF0FF;--bg:#0B0E24;--card:#141939;--line:#2A3166;--muted:#A7AEDB;--accent:#8EA0FF;--soft:#1A2050;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Figtree",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Figtree",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.02em}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+h2{font-size:clamp(30px,5vw,44px);font-weight:800;max-width:20ch}
+.sub{color:var(--muted);max-width:56ch;margin:12px 0 30px}
+.btn{display:inline-block;background:var(--cobalt);color:#fff;border:2px solid var(--cobalt);padding:12px 24px;border-radius:12px;font:600 17px "Figtree",sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#0E1330}
+.btn:hover{filter:brightness(1.08)}
+
+/* nav */
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 28px "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.logo svg{width:38px;height:38px}
+nav ul{display:none;list-style:none;gap:26px;margin:0;padding:0;font-weight:600}
+nav ul a{text-decoration:none}
+@media(min-width:800px){nav ul{display:flex}}
+
+/* hero */
+.hero{padding:36px 0 72px}
+.hero .grid{display:grid;gap:44px;align-items:center}
+@media(min-width:900px){.hero .grid{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(40px,7.4vw,74px);font-weight:800}
+.hero p.lead{font-size:20px;color:var(--muted);max-width:44ch;margin:20px 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.for{margin-top:26px;color:var(--muted);font-size:15px}
+.mock{background:var(--card);border:2px solid var(--ink);border-radius:18px;transform:rotate(-2deg);overflow:hidden}
+.mock .top{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:2px solid var(--ink);background:var(--soft)}
+.mock .top i{width:10px;height:10px;border-radius:50%;background:var(--ink);opacity:.35}
+.mock .top b{margin-left:10px;flex:1;background:var(--card);border-radius:8px;padding:2px 12px;font:600 13px "Figtree",sans-serif;color:var(--muted)}
+.mock .body{padding:22px}
+.mock h3{font-size:26px;font-weight:800}
+.mock p{margin:6px 0 14px;color:var(--muted);font-size:15px}
+.mock .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.mock .row span{background:var(--soft);border-radius:10px;padding:14px 6px;text-align:center;font-weight:600;font-size:14px}
+.mock .pill{display:inline-flex;align-items:center;gap:8px;background:var(--sun);color:#0E1330;font-weight:600;padding:8px 16px;border-radius:999px;font-size:15px}
+.mock .pill::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--cobalt)}
+
+/* services */
+.svc{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px}
+.box h3{font-size:23px;font-weight:600;margin-bottom:8px}
+.box p{margin:0;color:var(--muted);font-size:16px}
+.box.hl{border-color:var(--sun);border-width:2.5px}
+
+/* process */
+.band{background:var(--soft)}
+ol.steps{list-style:none;counter-reset:s;margin:0;padding:0;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+ol.steps li{counter-increment:s;border-top:4px solid var(--cobalt);padding-top:14px}
+ol.steps li::before{content:counter(s);display:block;font:800 40px "Bricolage Grotesque",sans-serif;color:var(--accent)}
+ol.steps b{display:block;font:600 21px "Bricolage Grotesque",sans-serif;margin:2px 0 4px}
+ol.steps span{color:var(--muted);font-size:16px}
+
+/* work */
+.work{display:grid;gap:26px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:26px}
+@media(min-width:800px){.work{grid-template-columns:1fr 1fr}}
+.deepa{background:#0F5B3A;border-bottom:12px solid #F2B705;border-radius:14px;padding:26px;color:#fff}
+.deepa b{display:block;font:800 clamp(56px,12vw,92px)/1 "Bricolage Grotesque",sans-serif;color:#F2B705;text-shadow:4px 4px 0 #0A3F29}
+.deepa span{font-size:18px}
+.work ul{padding-left:20px;color:var(--muted);margin:12px 0 20px}
+
+/* pricing */
+.plans{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));align-items:start}
+.plan .price{font:800 38px "Bricolage Grotesque",sans-serif;margin:6px 0}
+.plan .price small{font:400 15px "Figtree",sans-serif;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:14px 0 0}
+.plan li{padding:6px 0;border-top:1px solid var(--line);font-size:16px}
+.fine{color:var(--muted);font-size:15px;margin-top:18px}
+
+/* quote */
+.quote{display:grid;gap:26px}
+@media(min-width:860px){.quote{grid-template-columns:1.2fr .8fr;align-items:start}}
+fieldset{border:1.5px solid var(--line);border-radius:14px;margin:0 0 16px;padding:12px 16px 14px;background:var(--card)}
+legend{font:600 18px "Bricolage Grotesque",sans-serif;padding:0 8px}
+label.opt{display:flex;justify-content:space-between;gap:10px;padding:8px 0;cursor:pointer}
+label.opt input{margin-right:10px;accent-color:var(--cobalt);width:18px;height:18px;vertical-align:-3px}
+.sum{background:var(--ink);color:var(--bg);border-radius:18px;padding:24px}
+.sum h3{font-size:24px}
+.sum .tot{font:800 46px "Bricolage Grotesque",sans-serif;color:var(--sun);margin:8px 0}
+.sum p{margin:0 0 16px;font-size:15px;opacity:.85}
+.sum .btn{width:100%;text-align:center}
+
+/* faq */
+details{border-bottom:1.5px solid var(--line);padding:16px 0;max-width:760px}
+summary{font:600 21px "Bricolage Grotesque",sans-serif;cursor:pointer}
+details p{color:var(--muted);margin:10px 0 0}
+
+/* contact */
+.contact{background:var(--cobalt);color:#fff}
+.contact h2{color:#fff}
+.contact .sub{color:#DDE2FF}
+.contact a.mail{color:var(--sun);font-weight:600}
+footer{padding:26px 0;color:var(--muted);font-size:15px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:5px 14px;border-radius:999px;font:600 15px "Figtree",sans-serif;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
+.mock .nv{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--sc);color:#fff;padding:10px 16px;font-size:14px}
+.mock .nv span{opacity:.9}
+.mock .hr{background:var(--sc);color:#fff;padding:4px 20px 20px}
+.mock .hr p{color:#fff;opacity:.92;margin:6px 0 8px}
+.mock .st{font-size:14px;color:var(--sun);font-weight:600}
+.mock .info{display:flex;justify-content:space-between;gap:10px;margin-bottom:14px;font-size:14px;color:var(--muted)}
+.ind{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.ind .box{padding:16px 18px}.ind h3{font-size:20px;margin-bottom:4px}
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1.5px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+.cmpw{overflow-x:auto}
+.cmp th,.cmp td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp th{font:600 17px "Bricolage Grotesque",sans-serif}
+.cmp td:nth-child(2),.cmp th:nth-child(2){background:var(--soft);font-weight:600}
+.tst{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.tst blockquote{margin:0;background:var(--card);border-left:5px solid var(--sun);border-radius:6px 14px 14px 6px;padding:18px 20px}
+.tst cite{display:block;margin-top:10px;font-style:normal;font-weight:600;color:var(--muted);font-size:15px}
+.about{display:grid;gap:24px;align-items:center}
+@media(min-width:800px){.about{grid-template-columns:auto 1fr}}
+.av{width:120px;height:120px;border-radius:30px;background:var(--cobalt);color:var(--sun);display:grid;place-items:center;font:800 54px "Bricolage Grotesque",sans-serif}
+.frm{display:grid;gap:10px;max-width:520px;margin:0 0 20px}
+.frm input,.frm select,.frm textarea{width:100%;padding:11px 12px;border-radius:10px;border:2px solid transparent;background:#fff;color:#0E1330;font:400 16px "Figtree",sans-serif}
+.frm label{font-weight:600;font-size:15px}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--sun);color:#0E1330;font-weight:600;padding:12px 20px;border-radius:999px;text-decoration:none;border:2px solid var(--ink)}
+#view{max-width:800px;padding-top:24px;padding-bottom:64px}
+#view h1{font-size:clamp(34px,6vw,52px);font-weight:800;margin:10px 0 12px}
+#view .ld{font-size:20px;color:var(--muted);margin:0}
+#view h2{font-size:28px;margin:34px 0 10px;max-width:none}
+#view p,#view li{max-width:64ch}
+#view li{margin:6px 0}
+.bk{font-weight:600;color:var(--accent)}
+.cta{background:var(--soft);border-radius:16px;padding:22px;margin:38px 0 10px}
+.cta h2{margin:0 0 12px!important}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{border:1.5px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
+.fl a{font-weight:600;color:var(--ink)}
+main>section{display:none}
+main>section.on{display:block;padding-top:28px}
+.bc{padding-top:6px;padding-bottom:4px;font-size:15px;color:var(--muted)}
+.bc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
+.bc li+li::before{content:"/";margin-right:6px;opacity:.6}
+.bc a{color:var(--accent);font-weight:600;text-decoration:none}
+.bc [aria-current]{color:var(--ink);font-weight:600}
+a.box{display:block;text-decoration:none;color:inherit}
+a.box:hover{border-color:var(--cobalt)}
+.hub{padding-top:56px}
+.hub h2{margin:0 0 18px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <nav>
+    <a class="logo" href="#top" aria-label="Webly home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2740E8"/><path d="M11 21 L21 46 L32 27 L42 46 L51 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="15" r="6.5" fill="#FFB627"/></svg>
+      webly
+    </a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#industries">Industries</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#guides">Guides</a></li>
+    </ul>
+    <a class="btn sun" href="#quote">Get a free quote</a>
+  </nav>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <h1>Websites that bring local customers through the door.</h1>
+      <p class="lead">Webly designs fast, mobile-friendly websites for shops, clinics, salons, cafés and tutors, with ordering and enquiries straight to your WhatsApp.</p>
+      <div class="btns">
+        <a class="btn" href="#quote">Get a free quote</a>
+        <a class="btn alt" href="#work">See a sample site</a>
+      </div>
+      <p class="for">Based in India. Clear prices in rupees, no hidden costs.</p>
+    </div>
+    <div class="pv">
+      <div class="tabs" id="tabs" role="tablist" aria-label="Preview a sample website"></div>
+      <div class="mock" id="mock" aria-hidden="true"></div>
+      <p class="fine">Sample designs. Yours is built around your business.</p>
+    </div>
+  </div>
+<div class="wrap hub" id="hub"></div>
+</header>
+
+<nav class="bc wrap" id="bc" aria-label="Breadcrumb" hidden></nav>
+<main>
+<section id="services">
+  <div class="wrap">
+    <h2>Everything your business needs to be found and trusted online</h2>
+    <p class="sub">One point of contact from your first chat to launch day and beyond.</p>
+    <div class="rel" style="margin-bottom:26px"><a href="#web-design">Web design</a><a href="#online-ordering">Online ordering</a><a href="#care-plans">Care plans</a></div>
+    <div class="svc">
+      <div class="box"><h3>Business websites</h3><p>A clean site with your services, photos, timings and map, built to load quickly on any phone.</p></div>
+      <div class="box"><h3>WhatsApp ordering</h3><p>Customers build their list on your site and send it to you on WhatsApp in one tap.</p></div>
+      <div class="box"><h3>Online payments</h3><p>Accept UPI, cards and net banking with Razorpay, so you get paid before you deliver.</p></div>
+      <div class="box"><h3>Google visibility</h3><p>Google Maps listing, reviews link and basic search setup so nearby customers find you.</p></div>
+      <div class="box"><h3>Redesigns</h3><p>Already have an old site that’s slow or hard to use on phones? We rebuild it and keep what works.</p></div>
+      <div class="box"><h3>Care plans</h3><p>Updates to prices, photos and offers, plus hosting and backups, for a small monthly fee.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <h2>From first chat to live site</h2>
+    <p class="sub">A simple process with a free preview before you commit.</p>
+    <div class="rel" style="margin-bottom:26px"><a href="#launch-guide">Read the full launch guide</a></div>
+    <ol class="steps">
+      <li><b>Talk</b><span>A short chat on WhatsApp about your business, customers and what you want the site to do.</span></li>
+      <li><b>Preview</b><span>We send a free homepage preview so you can see the look and feel first.</span></li>
+      <li><b>Build</b><span>We build the full site, add your content, and fix whatever you want changed.</span></li>
+      <li><b>Launch</b><span>Your site goes live on your own domain, and we stay on hand for updates.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>A sample site</h2>
+    <p class="sub">Here is an ordering site designed for a neighbourhood kirana store.</p>
+    <div class="work">
+      <div class="deepa"><b>DEEPA</b><span>Kirana and general store</span></div>
+      <div>
+        <h3>DEEPA Kirana Store</h3>
+        <ul>
+          <li>Product list with categories and rupee prices</li>
+          <li>Customers add items and total updates live</li>
+          <li>One tap sends the order to the store on WhatsApp</li>
+          <li>Opening hours, address and delivery details</li>
+        </ul>
+        <a class="btn" href="/static/deepa.html" target="_blank" rel="noopener">View the DEEPA sample</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap">
+    <h2>Simple prices in rupees</h2>
+    <p class="sub">Final price depends on your pages and features. The quote builder below gives you an estimate in a minute.</p>
+    <div class="plans">
+      <div class="box plan"><h3>Starter</h3><div class="price">₹4,000 <small>and up</small></div><p>For a business that needs a clear online presence.</p>
+        <ul><li>One-page website</li><li>Mobile friendly</li><li>Contact and WhatsApp button</li><li>Google Maps link</li></ul></div>
+      <div class="box plan hl"><h3>Business</h3><div class="price">₹10,000 <small>and up</small></div><p>The most popular choice for shops and clinics.</p>
+        <ul><li>Up to 5 pages</li><li>Photo gallery and services</li><li>Enquiry form to your email</li><li>Basic search setup</li><li>One round of revisions</li></ul></div>
+      <div class="box plan"><h3>Online ordering</h3><div class="price">₹20,000 <small>and up</small></div><p>For stores that want to take orders online.</p>
+        <ul><li>Everything in Business</li><li>Product list and cart</li><li>WhatsApp order list</li><li>UPI and card payments</li></ul></div>
+    </div>
+    <p class="fine">Care plans start at ₹1,500 a month. Domain and hosting are billed at cost. We take 50% upfront and the rest on launch.</p>
+  </div>
+</section>
+
+<section id="quote">
+  <div class="wrap">
+    <h2>Build your quote</h2>
+    <p class="sub">Choose what you need. This is an estimate, and we confirm the final price after a quick chat.</p>
+    <div class="quote">
+      <div>
+        <fieldset><legend>How many pages?</legend>
+          <label class="opt"><span><input type="radio" name="pg" value="4000" data-t="1 page" checked>One page</span><span>₹4,000</span></label>
+          <label class="opt"><span><input type="radio" name="pg" value="10000" data-t="up to 5 pages">Up to 5 pages</span><span>₹10,000</span></label>
+          <label class="opt"><span><input type="radio" name="pg" value="16000" data-t="6 to 10 pages">6 to 10 pages</span><span>₹16,000</span></label>
+        </fieldset>
+        <fieldset><legend>Add-ons</legend>
+          <label class="opt"><span><input type="checkbox" value="3000" data-t="WhatsApp ordering">WhatsApp ordering</span><span>+₹3,000</span></label>
+          <label class="opt"><span><input type="checkbox" value="6000" data-t="online payments">Online payments (UPI, cards)</span><span>+₹6,000</span></label>
+          <label class="opt"><span><input type="checkbox" value="2000" data-t="Hindi and English">Hindi and English versions</span><span>+₹2,000</span></label>
+          <label class="opt"><span><input type="checkbox" value="2500" data-t="logo design">Logo design</span><span>+₹2,500</span></label>
+          <label class="opt"><span><input type="checkbox" value="1000" data-t="Google Maps and reviews">Google Maps and reviews setup</span><span>+₹1,000</span></label>
+        </fieldset>
+      </div>
+      <aside class="sum" aria-live="polite">
+        <h3>Your estimate</h3>
+        <div class="tot" id="tot">₹4,000</div>
+        <p id="sumTxt">One-page website</p>
+        <a class="btn sun" id="go" href="#" target="_blank" rel="noopener">Send this on WhatsApp</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <h2>Built for businesses like yours</h2>
+    <p class="sub">Each type of business gets the sections its customers expect. See four examples in the preview on the home page.</p>
+    <div class="rel" style="margin-bottom:26px"><a href="#for-shops">For shops</a><a href="#for-clinics">For clinics</a><a href="#for-salons">For salons</a><a href="#for-cafes">For cafés</a></div>
+    <div class="ind">
+      <div class="box"><h3>Kirana and grocery</h3><p>Product list, WhatsApp orders, delivery area.</p></div>
+      <div class="box"><h3>Clinics and dentists</h3><p>Services, doctor profiles, appointment requests.</p></div>
+      <div class="box"><h3>Salons and spas</h3><p>Price list, gallery, slot booking.</p></div>
+      <div class="box"><h3>Cafés and restaurants</h3><p>Menu, table reservations, events.</p></div>
+      <div class="box"><h3>Tutors and coaching</h3><p>Courses, batches, fee details, enquiry form.</p></div>
+      <div class="box"><h3>Boutiques and clothing</h3><p>Catalogue, size guide, order on WhatsApp.</p></div>
+      <div class="box"><h3>Gyms and yoga</h3><p>Plans, timetable, trainer profiles.</p></div>
+      <div class="box"><h3>Repair and home services</h3><p>Service list, areas covered, call-back form.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="compare">
+  <div class="wrap">
+    <h2>Why Webly instead of the alternatives</h2>
+    <p class="sub">An honest comparison of the three ways most small businesses get a site.</p>
+    <div class="cmpw"><table class="cmp">
+      <tr><th></th><th>With Webly</th><th>If you do it yourself</th><th>If you hire a large agency</th></tr>
+      <tr><td>Cost</td><td>From ₹4,000, fixed in advance</td><td>Low upfront, plus monthly fees</td><td>Usually much higher</td></tr>
+      <tr><td>Your time</td><td>A short chat and your photos</td><td>Many hours learning the tool</td><td>Many meetings and calls</td></tr>
+      <tr><td>WhatsApp ordering</td><td>Built in</td><td>Often needs extra paid tools</td><td>Usually an extra cost</td></tr>
+      <tr><td>Hindi and English</td><td>Available</td><td>Depends on the builder</td><td>Usually an extra cost</td></tr>
+      <tr><td>Support</td><td>Direct on WhatsApp</td><td>Help articles only</td><td>Support tickets</td></tr>
+      <tr><td>Changes later</td><td>Quick, or included in a care plan</td><td>You make every change yourself</td><td>Billed per request</td></tr>
+    </table></div>
+    <p class="fine">This is a general comparison. Details vary by provider.</p>
+  </div>
+</section>
+
+<section id="promise">
+  <div class="wrap">
+    <h2>What you can count on</h2>
+    <p class="sub">Simple commitments that apply to every project.</p>
+    <div class="svc">
+      <div class="box"><h3>A free preview first</h3><p>See a homepage preview before you commit to anything.</p></div>
+      <div class="box"><h3>A fixed price</h3><p>You know the full cost before we start, with no surprise charges.</p></div>
+      <div class="box"><h3>Quick replies</h3><p>Message us on WhatsApp and expect a reply within one working day.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap about">
+    <div class="av" aria-hidden="true">W</div>
+    <div>
+      <h2>A small studio with direct answers</h2>
+      <p class="sub" style="margin-bottom:0">Webly is a small web design studio. You talk directly to the person building your site, from your first message to launch day, with no call centre and no waiting in a queue.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <h2>Questions people ask</h2>
+    <details><summary>How long does it take?</summary><p>A one-page site usually takes a few days after we have your content. Larger sites take one to two weeks. We’ll give you a date before we start.</p></details>
+    <details><summary>Do I need my own domain?</summary><p>A domain like yourshop.in costs roughly ₹500 to ₹800 a year. We can buy it in your name and set it up for you.</p></details>
+    <details><summary>Can I change things later?</summary><p>Yes. Send us the change on WhatsApp, or choose a care plan and we’ll handle prices, photos and offers every month.</p></details>
+    <details><summary>Will it work on phones?</summary><p>Every site is built phone-first, because most of your customers will open it on a phone.</p></details>
+    <details><summary>How do I pay?</summary><p>We take 50% to start and 50% when the site goes live. UPI, bank transfer and cash are all fine.</p></details>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let’s put your business online</h2>
+    <p class="sub">Tell us about your business and we’ll reply on WhatsApp, usually within a day.</p>
+    <div class="frm">
+      <div><label for="fn">Your name</label><input id="fn" autocomplete="name"></div>
+      <div><label for="ft">Type of business</label><select id="ft"><option>Kirana or grocery</option><option>Clinic</option><option>Salon or spa</option><option>Café or restaurant</option><option>Tutor or coaching</option><option>Other</option></select></div>
+      <div><label for="fm">What do you need?</label><textarea id="fm" rows="3" placeholder="For example: a site with online ordering"></textarea></div>
+      <button class="btn sun" id="fs" type="button">Send on WhatsApp</button>
+    </div>
+    <div class="btns">
+      <a class="btn sun" id="wa" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      <a class="btn alt" style="color:#fff;border-color:#fff" href="mailto:webly.design@gmail.com">webly.design@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<div id="view" class="wrap" hidden></div>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+<footer><div class="wrap"><div class="fl" id="fl"></div>© Webly. All rights reserved.</div></footer>
+
+<script>
+var PHONE="919999999999"; // placeholder: replace with your WhatsApp number
+function rs(n){return "₹"+n.toLocaleString("en-IN")}
+function calc(){
+  var tot=0,parts=[];
+  document.querySelectorAll("#quote input").forEach(function(i){
+    if(i.checked){tot+=+i.value;parts.push(i.dataset.t)}
+  });
+  document.getElementById("tot").textContent=rs(tot);
+  document.getElementById("sumTxt").textContent=parts.join(", ");
+  var m="Hi Webly, I’d like a website. My estimate: "+parts.join(", ")+" (about "+rs(tot)+"). Can we talk?";
+  document.getElementById("go").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);
+}
+document.getElementById("quote").addEventListener("change",calc);
+document.getElementById("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi Webly, I’d like a website for my business.");
+var SITES=[
+ {t:"Kirana",u:"sharmakirana.in",n:"Sharma Kirana",m:"Home  Shop  Offers  Contact",g:"Fresh groceries, delivered in 30 minutes",r:"4.8 from 212 reviews",k:["Atta and rice","Fresh veg","Snacks"],h:"Open 7 am to 10 pm",a:"Near Main Market",b:"Order on WhatsApp",c:"#0F5B3A"},
+ {t:"Clinic",u:"mehtadental.in",n:"Mehta Dental Clinic",m:"Home  Services  Doctors  Book",g:"Gentle dental care for the whole family",r:"4.9 from 164 reviews",k:["Check-ups","Braces","Whitening"],h:"Mon to Sat, 10 am to 7 pm",a:"Station Road",b:"Book an appointment",c:"#0B7A8A"},
+ {t:"Salon",u:"glowsalon.in",n:"Glow Salon",m:"Home  Prices  Gallery  Book",g:"Hair, skin and bridal packages",r:"4.7 from 98 reviews",k:["Haircuts","Facials","Bridal"],h:"Open 10 am to 8 pm",a:"Lake View Complex",b:"Book a slot",c:"#B5307A"},
+ {t:"Café",u:"masalacafe.in",n:"Masala Café",m:"Home  Menu  Events  Reserve",g:"Chai, snacks and weekend live music",r:"4.6 from 143 reviews",k:["Menu","Reserve a table","Events"],h:"Open 9 am to 11 pm",a:"Old Town Square",b:"Reserve a table",c:"#A04B12"}
+];
+function prev(i){
+  var s=SITES[i],m=document.getElementById("mock");
+  m.style.setProperty("--sc",s.c);
+  m.innerHTML='<div class="top"><i></i><i></i><i></i><b>'+s.u+'</b></div><div class="nv"><b>'+s.n+'</b><span>'+s.m+'</span></div><div class="hr"><h3>'+s.n+'</h3><p>'+s.g+'</p><div class="st">★★★★★ '+s.r+'</div></div><div class="body"><div class="row">'+s.k.map(function(x){return "<span>"+x+"</span>"}).join("")+'</div><div class="info"><span>'+s.h+'</span><span>'+s.a+'</span></div><span class="pill">'+s.b+'</span></div>';
+  document.getElementById("tabs").innerHTML=SITES.map(function(x,j){return '<button role="tab" data-i="'+j+'" aria-selected="'+(j===i)+'">'+x.t+'</button>'}).join("");
+}
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)prev(+b.dataset.i)});
+document.getElementById("fab").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi Webly, I’d like a website.");
+document.getElementById("fs").addEventListener("click",function(){
+  var t="Hi Webly, I’m "+(document.getElementById("fn").value||"a business owner")+". Business: "+document.getElementById("ft").value+". "+document.getElementById("fm").value;
+  window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(t),"_blank","noopener");
+});
+var P={
+'web-design':{n:'Web design',t:'Website design for local businesses',l:'A website is a shop window that never closes. Webly designs clear, fast sites that explain what you do and make it easy to contact you.',s:[
+['What is included',['Design built around your business, colours and photos','A mobile-first layout that works on any phone','Pages for services, about, gallery and contact','Call and WhatsApp buttons','Google Maps and opening hours','Basic search setup so people can find you']],
+['How we design','We start with what your customers want to know: what you offer, where you are, what it costs and how to reach you. Then we arrange each page so those answers come first, with simple navigation and large buttons that work with a thumb.'],
+['Speed and mobile','Most local customers open your site on a phone, often on a slow connection. We keep pages light, size images properly and avoid heavy effects so the site loads quickly.'],
+['What we need from you',['Your business name and logo, if you have one','A few clear photos of your shop, products or team','Your services or product list with prices','Address, phone number and opening hours']]]},
+'online-ordering':{n:'Online ordering',t:'WhatsApp and online ordering',l:'Let customers choose what they want on your site and send the order straight to you, with no app to download.',s:[
+['How it works',['Customers browse your products or services by category','They tap + to build a list and watch the total update','One tap opens WhatsApp with the full order ready to send','You confirm the bill and delivery time in the chat']],
+['Adding online payments','If you want to be paid before delivery, we can add UPI, cards and net banking through a payment provider such as Razorpay. You need your own account with the provider, and it charges its own fees.'],
+['Good for','Kirana stores, bakeries, sweet shops, tiffin services, boutiques and any business that already takes orders over WhatsApp.'],
+['Keeping prices current','Prices and stock change often. With a care plan you send us the update on WhatsApp and we change it on the site.']]},
+'for-shops':{n:'For shops',t:'Websites for kirana and retail shops',l:'Your neighbours already search online for what they need. A simple site puts your shop in front of them.',s:[
+['What a shop website shows',['Product categories with prices','Delivery area and minimum order','Opening hours, address and map','Offers and festival specials','A WhatsApp button for orders']],
+['Why it helps','Customers can check your range and hours before they visit, and regular customers can reorder in a minute. You answer fewer repeat calls and write fewer lists by hand.'],
+['Suggested pages','Home, Products, Offers, About and Contact. A small shop can start with a single page and add more later.'],
+['Recommended plan','Most shops choose Online ordering, from \u20b920,000. If you only want to be found first, the Starter plan from \u20b94,000 is enough to begin with.']]},
+'for-clinics':{n:'For clinics',t:'Websites for clinics and dentists',l:'Patients look for a doctor online before they call. A clear, calm site builds trust and brings in appointment requests.',s:[
+['What a clinic website shows',['Services and treatments in plain language','Doctor profiles and qualifications','Clinic timings, address and map','An appointment request form','An emergency contact number']],
+['Building trust','Patients want to know who they will see and what to expect. We lay out doctor details, clinic photos and common questions clearly, without jargon.'],
+['A note on health content','Medical content must be accurate. You provide or approve every treatment description, and we do not make health claims on your behalf.'],
+['Recommended plan','The Business plan, from \u20b910,000, covers up to 5 pages including services, doctors and an enquiry form.']]},
+'for-salons':{n:'For salons',t:'Websites for salons and spas',l:'Beauty is visual. A site with a clean price list and your best photos helps fill your appointment slots.',s:[
+['What a salon website shows',['A service and price list','A photo gallery of your work','Bridal and package details','Booking by WhatsApp or a request form','Stylist profiles']],
+['Showing your work','Photos sell salon services. We organise your gallery by service so customers can find the style they want, and place a booking button beside each price.'],
+['Handling bookings','We usually start with WhatsApp booking, where customers pick a service and time and send it to you. Full online calendars need extra tools and cost more, and we discuss that before you decide.'],
+['Recommended plan','The Business plan, from \u20b910,000, suits most salons.']]},
+'for-cafes':{n:'For caf\u00e9s',t:'Websites for caf\u00e9s and restaurants',l:'Hungry customers decide fast. Show your menu, your photos and your location in one tap.',s:[
+['What a caf\u00e9 website shows',['A full menu with prices','Photos of your dishes and space','Table reservations by WhatsApp','Events, offers and live music dates','A map and opening hours']],
+['A menu that is easy to read','A PDF menu is hard to read on a phone. We build yours as a proper page with categories, so it loads quickly and can be updated when prices change.'],
+['Reservations and orders','Customers can reserve a table on WhatsApp, or you can add ordering for takeaway. Links to delivery apps can be added as simple buttons.'],
+['Recommended plan','The Business plan from \u20b910,000, or Online ordering from \u20b920,000 if you want takeaway orders on your site.']]},
+'care-plans':{n:'Care plans',t:'Care plans',l:'A website needs small updates after launch. A care plan keeps yours current and working for a monthly fee, starting at \u20b91,500.',s:[
+['What a plan covers',['Price, photo and offer updates','Backups of your site','Fixes if anything stops working','Domain renewal reminders','Support on WhatsApp']],
+['Who needs one','Any business whose prices, menu, timings or offers change often. If you update rarely, you can pay for single changes instead.'],
+['How changes work','Send the change on WhatsApp with any photos or text. We make the update and tell you when it is live.'],
+['Pricing','Care plans start at \u20b91,500 a month. The exact price depends on how many updates you need, and we confirm it before you start.']]},
+'launch-guide':{n:'Launch guide',t:'From first chat to launch',l:'Here is what happens when you work with Webly, and what we need from you at each step.',s:[
+['Step by step',['Chat: tell us about your business and goals on WhatsApp','Preview: we send a free homepage preview','Agree: you approve the design and price, and pay 50% to start','Build: we build the pages and add your content','Review: you check everything and ask for changes','Launch: your site goes live on your domain and the remaining 50% is due']],
+['Timeline','A one-page site usually takes a few days after we have your content. Larger sites take one to two weeks. We give you a date before we start.'],
+['Launch checklist',['Phone and WhatsApp numbers are correct','Opening hours and address are correct','Prices are up to date','Photos look sharp on a phone','Buttons and the contact form work','The domain points to the site']],
+['After launch','Share your link on WhatsApp, Instagram and your Google Business Profile. A care plan keeps the site current.']]},
+'guides':{n:'Guides',t:'Guides for business owners',l:'Plain-language advice on getting found online.',s:[
+['How to choose a domain name','Keep it short, easy to say and easy to spell. Use your business name with .in or .com, avoid numbers and hyphens, and check that the same name is free on Instagram. A domain costs roughly \u20b9500 to \u20b9800 a year.'],
+['Set up your Google Business Profile','It is free. Add your name, address, phone number, hours and photos, then ask happy customers for reviews. It helps you appear on Maps when people nearby search for what you sell.'],
+['Take better photos with your phone',['Clean the lens and shoot in daylight','Show products or work up close','Keep the background simple','Use wide photos for the website banner']],
+['What to put on a business card','Your business name, one line about what you do, your phone or WhatsApp number, your address, and a QR code that opens your website.'],
+['Keep your website current','Old hours and prices lose customers. Check your site once a month and note any changes to send us.']]},
+'about-webly':{n:'About Webly',t:'About Webly',l:'Webly is a small web design studio in India that builds websites for local businesses.',s:[
+['What we believe',['Every business deserves a professional website, whatever its size','Prices should be clear and agreed before work starts','Websites should be simple, fast and easy to use on a phone','You should always get a direct answer']],
+['Who we work with','Shops, clinics, salons, caf\u00e9s, tutors, gyms and service businesses, mostly local and often new to having a website.'],
+['How we work','We keep each project small and focused. You talk directly to the person building your site, share your content once, and see a preview before you commit.'],
+['Get in touch','Message us on WhatsApp or email webly.design@gmail.com. We usually reply within one working day.']]}
+};
+var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],work:['Our work','A sample ordering site we designed'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Message us on WhatsApp or email']};
+var PAR={'web-design':'services','online-ordering':'services','care-plans':'services','for-shops':'industries','for-clinics':'industries','for-salons':'industries','for-cafes':'industries','launch-guide':'process','about-webly':'about'};
+function crumbs(h,p,sc){
+  var a=['<li><a href="#top">Home</a></li>'],par=p&&PAR[h];
+  if(par)a.push('<li><a href="#'+par+'">'+SEC[par][0]+'</a></li>');
+  a.push('<li aria-current="page">'+(p?p.n:sc[0])+'</li>');
+  return '<ol>'+a.join('')+'</ol>';
+}
+document.getElementById('hub').innerHTML='<h2>Explore Webly</h2><div class="svc">'+Object.keys(SEC).map(function(k){return '<a class="box" href="#'+k+'"><h3>'+SEC[k][0]+'</h3><p>'+SEC[k][1]+'</p></a>'}).join('')+'</div>';
+var v=document.getElementById('view'),keys=Object.keys(P);
+function links(skip){return keys.filter(function(k){return k!==skip}).map(function(k){return '<a href="#'+k+'">'+P[k].n+'</a>'}).join('')}
+document.getElementById('fl').innerHTML=Object.keys(SEC).map(function(k){return '<a href="#'+k+'">'+SEC[k][0]+'</a>'}).join('')+links('');
+function route(){
+  var h=location.hash.slice(1),p=P[h],sc=SEC[h],home=!p&&!sc,bc=document.getElementById('bc');
+  document.querySelector('.hero').hidden=!home;
+  document.querySelector('main').hidden=!sc;document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id===h)});bc.hidden=home;if(!home)bc.innerHTML=crumbs(h,p,sc);
+  v.hidden=!p;
+  if(p){
+    v.innerHTML='<h1>'+p.t+'</h1><p class="ld">'+p.l+'</p>'+p.s.map(function(s){return '<h2>'+s[0]+'</h2>'+(Array.isArray(s[1])?'<ul>'+s[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+s[1]+'</p>')}).join('')+'<div class="cta"><h2>Ready to start?</h2><a class="btn sun" href="#quote">Get a free quote</a></div><h2>More pages</h2><div class="rel">'+links(h)+'</div>';
+    document.title=p.n+' | Webly';window.scrollTo(0,0);
+  }else{
+    document.title=sc?sc[0]+' | Webly':'Webly: websites for local businesses';
+    
+    window.scrollTo(0,0);
+  }
+}
+window.addEventListener('hashchange',route);
+route();
+prev(0);
+calc();
+</script>
+</body>
+</html>
