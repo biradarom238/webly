@@ -424,7 +424,7 @@ function calc(){
   document.querySelectorAll('#quote input').forEach(function(i){
     if(i.checked && i.name!=="tier" && (!tier || i.type!=="radio")){tot+=+i.value;parts.push(i.dataset.t)}
   });
-  if(tier){tot=+tier.value;parts.unshift(tier.dataset.t)}
+  if(tier){tot+=+tier.value;parts.unshift(tier.dataset.t)}
   tot=Math.min(tot,100000);
   document.getElementById("tot").textContent=rs(tot);
   document.getElementById("sumTxt").textContent=parts.join(", ");
