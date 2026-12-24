@@ -176,6 +176,7 @@ a.box:hover{border-color:var(--cobalt)}
       <li><a href="#work">Work</a></li>
       <li><a href="#industries">Industries</a></li>
       <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#custom-advanced">Advanced projects</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="#guides">Guides</a></li>
     </ul>
@@ -271,6 +272,25 @@ a.box:hover{border-color:var(--cobalt)}
   </div>
 </section>
 
+<section class="band" id="custom-advanced">
+  <div class="wrap">
+    <h2>Custom &amp; advanced websites</h2>
+    <p class="sub">For businesses that need more than a standard website. Choose a project level to explore what can be included. Every project gets a detailed scope and confirmed quote before work begins.</p>
+    <div class="plans">
+      <div class="box plan"><h3>Advanced</h3><div class="price">₹25,000</div><p>For a growing business that needs a polished, multi-page website.</p>
+        <ul><li>Up to 10–15 pages</li><li>Custom visual design and responsive layouts</li><li>Advanced enquiry forms and WhatsApp integration</li><li>Photo gallery, offers and service sections</li><li>Basic SEO and analytics setup</li></ul>
+        <a class="btn" href="#quote">Build a ₹25,000 quote</a></div>
+      <div class="box plan hl"><h3>Premium</h3><div class="price">₹50,000</div><p>For businesses that need richer features and a more tailored experience.</p>
+        <ul><li>Everything in Advanced</li><li>More custom pages and content sections</li><li>Product or service catalogue with search and filters</li><li>Custom interactions and lead-capture flows</li><li>Performance, SEO and analytics enhancements</li></ul>
+        <a class="btn" href="#quote">Build a ₹50,000 quote</a></div>
+      <div class="box plan"><h3>Enterprise / Bespoke</h3><div class="price">₹1,00,000</div><p>For larger, feature-rich projects designed around specific business workflows.</p>
+        <ul><li>Everything in Premium, scoped to the project</li><li>Custom dashboards or admin workflows</li><li>Advanced catalogue, booking or ordering features</li><li>Integrations with agreed third-party services</li><li>Testing, launch support and handover</li></ul>
+        <a class="btn" href="#quote">Build a ₹1 lakh quote</a></div>
+    </div>
+    <p class="fine">These are starting project levels, not guaranteed fixed prices. Final scope, integrations, hosting and ongoing support are agreed in writing before work starts.</p>
+  </div>
+</section>
+
 <section id="quote">
   <div class="wrap">
     <h2>Build your quote</h2>
@@ -281,6 +301,12 @@ a.box:hover{border-color:var(--cobalt)}
           <label class="opt"><span><input type="radio" name="pg" value="4000" data-t="1 page" checked>One page</span><span>₹4,000</span></label>
           <label class="opt"><span><input type="radio" name="pg" value="10000" data-t="up to 5 pages">Up to 5 pages</span><span>₹10,000</span></label>
           <label class="opt"><span><input type="radio" name="pg" value="16000" data-t="6 to 10 pages">6 to 10 pages</span><span>₹16,000</span></label>
+        </fieldset>
+        <fieldset><legend>Custom / advanced project level (optional)</legend>
+          <label class="opt"><span><input type="radio" name="tier" value="25000" data-t="Advanced project level (₹25,000)">₹25,000 — Advanced</span><span>₹25,000</span></label>
+          <label class="opt"><span><input type="radio" name="tier" value="50000" data-t="Premium project level (₹50,000)">₹50,000 — Premium</span><span>₹50,000</span></label>
+          <label class="opt"><span><input type="radio" name="tier" value="100000" data-t="Enterprise / bespoke project level (₹1,00,000)">₹1,00,000 — Enterprise / bespoke</span><span>₹1,00,000</span></label>
+          <p class="fine">Choose one level instead of the page-count price above. Add-ons are included in the final estimate up to ₹1,00,000.</p>
         </fieldset>
         <fieldset><legend>Add-ons</legend>
           <label class="opt"><span><input type="checkbox" value="3000" data-t="WhatsApp ordering">WhatsApp ordering</span><span>+₹3,000</span></label>
@@ -394,10 +420,12 @@ a.box:hover{border-color:var(--cobalt)}
 var PHONE="919999999999"; // placeholder: replace with your WhatsApp number
 function rs(n){return "₹"+n.toLocaleString("en-IN")}
 function calc(){
-  var tot=0,parts=[];
-  document.querySelectorAll("#quote input").forEach(function(i){
-    if(i.checked){tot+=+i.value;parts.push(i.dataset.t)}
+  var tot=0,parts=[],tier=document.querySelector('#quote input[name="tier"]:checked');
+  document.querySelectorAll('#quote input').forEach(function(i){
+    if(i.checked && i.name!=="tier" && (!tier || i.type!=="radio")){tot+=+i.value;parts.push(i.dataset.t)}
   });
+  if(tier){tot=+tier.value;parts.unshift(tier.dataset.t)}
+  tot=Math.min(tot,100000);
   document.getElementById("tot").textContent=rs(tot);
   document.getElementById("sumTxt").textContent=parts.join(", ");
   var m="Hi Webly, I’d like a website. My estimate: "+parts.join(", ")+" (about "+rs(tot)+"). Can we talk?";
@@ -476,7 +504,7 @@ var P={
 ['How we work','We keep each project small and focused. You talk directly to the person building your site, share your content once, and see a preview before you commit.'],
 ['Get in touch','Message us on WhatsApp or email webly.design@gmail.com. We usually reply within one working day.']]}
 };
-var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],work:['Our work','A sample ordering site we designed'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Message us on WhatsApp or email']};
+var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],work:['Our work','A sample ordering site we designed'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],'custom-advanced':['Custom & advanced','Advanced website project levels from ₹25,000 to ₹1,00,000'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Message us on WhatsApp or email']};
 var PAR={'web-design':'services','online-ordering':'services','care-plans':'services','for-shops':'industries','for-clinics':'industries','for-salons':'industries','for-cafes':'industries','launch-guide':'process','about-webly':'about'};
 function crumbs(h,p,sc){
   var a=['<li><a href="#top">Home</a></li>'],par=p&&PAR[h];
