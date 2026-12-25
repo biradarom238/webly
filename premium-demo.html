@@ -38,15 +38,18 @@ const groups=[
 {name:'Stationery',emoji:'✏️',desc:'School, office and desk essentials.',items:['Notebook','Ball pens set','Pencils pack','Sticky notes','Desk calendar','Sketch pens','Eraser pack','Geometry box','Highlighters','Drawing book','File folder','Marker set','Ruler','Crayons','Glue stick'],base:15,unit:'per item',img:'https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=600'},
 {name:'Gifting',emoji:'🎁',desc:'Cards, wrapping and thoughtful little gifts.',items:['Gift box','Greeting card','Gift bag','Ribbon roll','Scented candle','Photo frame','Mug gift set','Wrapping paper','Mini plant pot','Keychain','Plush toy','Decor lights','Journal gift set','Party banner','Keepsake box'],base:49,unit:'per item',img:'https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600'}
 ];
-const photoSets={
-'Fresh produce':['https://images.unsplash.com/photo-1542838132-92c53300491e?w=600','https://images.unsplash.com/photo-1540420773420-3366772f4999?w=600','https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=600'],
-'Pantry':['https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600','https://images.unsplash.com/photo-1604719312566-8912e9c8a213?w=600','https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?w=600'],
-'Snacks':['https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=600','https://images.unsplash.com/photo-1566478989037-eec170784d0b?w=600','https://images.unsplash.com/photo-1585238342024-78d387f4a707?w=600'],
-'Home care':['https://images.unsplash.com/photo-1585421514284-efb74c2b69ba?w=600','https://images.unsplash.com/photo-1563453392212-326f5e854473?w=600','https://images.unsplash.com/photo-1604335399105-a0c585fd81a1?w=600'],
-'Stationery':['https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=600','https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600','https://images.unsplash.com/photo-1517842645767-c639042777db?w=600'],
-'Gifting':['https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600','https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600','https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=600']
-};
-const products=groups.flatMap((g,gi)=>g.items.map((name,i)=>({id:gi*100+i,name,category:g.name,price:g.base+(i*17+gi*11)%180,unit:g.unit,desc:'A sample '+g.name.toLowerCase()+' selection for everyday shopping.',image:photoSets[g.name][i%photoSets[g.name].length],sku:'HM-'+String(gi+1)+String(i+1).padStart(3,'0'),featured:i<3})));
+// Each item gets its own keyword-based photo request, instead of repeating one department photo.
+const products=groups.flatMap((g,gi)=>g.items.map((name,i)=>({
+ id:gi*100+i,
+ name,
+ category:g.name,
+ price:g.base+(i*17+gi*11)%180,
+ unit:g.unit,
+ desc:'A sample '+g.name.toLowerCase()+' selection for everyday shopping.',
+ image:'https://loremflickr.com/600/450/'+encodeURIComponent(name)+'?lock='+(gi*100+i+1),
+ sku:'HM-'+String(gi+1)+String(i+1).padStart(3,'0'),
+ featured:i<3
+})));
 let category='All',cart={},wishlist=[],currentProduct=null,detailQty=1;
 const $=id=>document.getElementById(id),money=n=>'₹'+n.toLocaleString('en-IN');
 function showPage(name){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const map={home:'home',category:'category',product:'productPage',cart:'cartPage',checkout:'checkoutPage',wishlist:'wishlistPage',offers:'offersPage',success:'successPage'};$(map[name]||'home').classList.add('active');$('crumb').textContent=({home:'Storefront',category:category,product:currentProduct?.name||'Product',cart:'Basket',checkout:'Checkout',wishlist:'Saved items',offers:'Offers',success:'Order confirmation'})[name]||'Storefront';if(name==='cart')renderCart();if(name==='wishlist')renderWishlist();if(name==='checkout')renderCheckoutSummary();window.scrollTo({top:0,behavior:'smooth'});}
