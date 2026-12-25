@@ -187,7 +187,7 @@ a.box:hover{border-color:var(--cobalt)}
   <div class="wrap grid">
     <div>
       <h1>Websites that bring local customers through the door.</h1>
-      <p class="lead">Webly designs fast, mobile-friendly websites for shops, clinics, salons, cafés and tutors, with ordering and enquiries straight to your WhatsApp.</p>
+      <p class="lead">Webly designs fast, mobile-friendly websites for shops, clinics, salons, cafés and tutors, with ordering features and enquiries by email.</p>
       <div class="btns">
         <a class="btn" href="#quote">Get a free quote</a>
       </div>
@@ -299,7 +299,7 @@ a.box:hover{border-color:var(--cobalt)}
         <h3>Your estimate</h3>
         <div class="tot" id="tot">₹4,000</div>
         <p id="sumTxt">One-page website</p>
-        <a class="btn sun" id="go" href="#" target="_blank" rel="noopener">Send this on WhatsApp</a>
+        <a class="btn sun" id="go" href="mailto:webly.design@gmail.com">Email this quote</a>
       </aside>
     </div>
   </div>
@@ -347,7 +347,7 @@ a.box:hover{border-color:var(--cobalt)}
     <div class="svc">
       <div class="box"><h3>A free preview first</h3><p>See a homepage preview before you commit to anything.</p></div>
       <div class="box"><h3>A fixed price</h3><p>You know the full cost before we start, with no surprise charges.</p></div>
-      <div class="box"><h3>Quick replies</h3><p>Message us on WhatsApp and expect a reply within one working day.</p></div>
+      <div class="box"><h3>Quick replies</h3><p>Email us and expect a reply within one working day.</p></div>
     </div>
   </div>
 </section>
@@ -376,15 +376,15 @@ a.box:hover{border-color:var(--cobalt)}
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>Let’s put your business online</h2>
-    <p class="sub">Tell us about your business and we’ll reply on WhatsApp, usually within a day.</p>
+    <p class="sub">Tell us about your business and we’ll reply by email, usually within one working day.</p>
     <div class="frm">
       <div><label for="fn">Your name</label><input id="fn" autocomplete="name"></div>
       <div><label for="ft">Type of business</label><select id="ft"><option>Kirana or grocery</option><option>Clinic</option><option>Salon or spa</option><option>Café or restaurant</option><option>Tutor or coaching</option><option>Other</option></select></div>
       <div><label for="fm">What do you need?</label><textarea id="fm" rows="3" placeholder="For example: a site with online ordering"></textarea></div>
-      <button class="btn sun" id="fs" type="button">Send on WhatsApp</button>
+      <button class="btn sun" id="fs" type="button">Send by email</button>
     </div>
     <div class="btns">
-      <a class="btn sun" id="wa" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+      
       <a class="btn alt" style="color:#fff;border-color:#fff" href="mailto:webly.design@gmail.com">webly.design@gmail.com</a>
     </div>
   </div>
@@ -392,11 +392,10 @@ a.box:hover{border-color:var(--cobalt)}
 </main>
 
 <div id="view" class="wrap" hidden></div>
-<a class="fab" id="fab" href="#" target="_blank" rel="noopener">Chat on WhatsApp</a>
+
 <footer><div class="wrap"><div class="fl" id="fl"></div>© Webly. All rights reserved.</div></footer>
 
 <script>
-var PHONE="919999999999"; // placeholder: replace with your WhatsApp number
 function rs(n){return "₹"+n.toLocaleString("en-IN")}
 function calc(){
   var tot=0,parts=[],tier=document.querySelector('#quote input[name="tier"]:checked');
@@ -408,10 +407,9 @@ function calc(){
   document.getElementById("tot").textContent=rs(tot);
   document.getElementById("sumTxt").textContent=parts.join(", ");
   var m="Hi Webly, I’d like a website. My estimate: "+parts.join(", ")+" (about "+rs(tot)+"). Can we talk?";
-  document.getElementById("go").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);
+  document.getElementById("go").href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("Webly website quote request")+"&body="+encodeURIComponent(m);
 }
 document.getElementById("quote").addEventListener("change",calc);
-document.getElementById("wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi Webly, I’d like a website for my business.");
 var SITES=[
  {t:"Kirana",u:"sharmakirana.in",n:"Sharma Kirana",m:"Home  Shop  Offers  Contact",g:"Fresh groceries, delivered in 30 minutes",r:"4.8 from 212 reviews",k:["Atta and rice","Fresh veg","Snacks"],h:"Open 7 am to 10 pm",a:"Near Main Market",b:"Order on WhatsApp",c:"#0F5B3A"},
  {t:"Clinic",u:"mehtadental.in",n:"Mehta Dental Clinic",m:"Home  Services  Doctors  Book",g:"Gentle dental care for the whole family",r:"4.9 from 164 reviews",k:["Check-ups","Braces","Whitening"],h:"Mon to Sat, 10 am to 7 pm",a:"Station Road",b:"Book an appointment",c:"#0B7A8A"},
@@ -425,10 +423,9 @@ function prev(i){
   document.getElementById("tabs").innerHTML=SITES.map(function(x,j){return '<button role="tab" data-i="'+j+'" aria-selected="'+(j===i)+'">'+x.t+'</button>'}).join("");
 }
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)prev(+b.dataset.i)});
-document.getElementById("fab").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent("Hi Webly, I’d like a website.");
 document.getElementById("fs").addEventListener("click",function(){
   var t="Hi Webly, I’m "+(document.getElementById("fn").value||"a business owner")+". Business: "+document.getElementById("ft").value+". "+document.getElementById("fm").value;
-  window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(t),"_blank","noopener");
+  window.location.href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("New Webly enquiry")+"&body="+encodeURIComponent(t);
 });
 var P={
 'web-design':{n:'Web design',t:'Website design for local businesses',l:'A website is a shop window that never closes. Webly designs clear, fast sites that explain what you do and make it easy to contact you.',s:[
@@ -481,9 +478,9 @@ var P={
 ['What we believe',['Every business deserves a professional website, whatever its size','Prices should be clear and agreed before work starts','Websites should be simple, fast and easy to use on a phone','You should always get a direct answer']],
 ['Who we work with','Shops, clinics, salons, caf\u00e9s, tutors, gyms and service businesses, mostly local and often new to having a website.'],
 ['How we work','We keep each project small and focused. You talk directly to the person building your site, share your content once, and see a preview before you commit.'],
-['Get in touch','Message us on WhatsApp or email webly.design@gmail.com. We usually reply within one working day.']]}
+['Get in touch','Email webly.design@gmail.com. We usually reply within one working day.']]}
 };
-var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],'custom-advanced':['Custom & advanced','Advanced website project levels from ₹25,000 to ₹1,00,000'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Message us on WhatsApp or email']};
+var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],'custom-advanced':['Custom & advanced','Advanced website project levels from ₹25,000 to ₹1,00,000'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Email us at webly.design@gmail.com']};
 var PAR={'web-design':'services','online-ordering':'services','care-plans':'services','for-shops':'industries','for-clinics':'industries','for-salons':'industries','for-cafes':'industries','launch-guide':'process','about-webly':'about'};
 function crumbs(h,p,sc){
   var a=['<li><a href="#top">Home</a></li>'],par=p&&PAR[h];
