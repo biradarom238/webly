@@ -308,8 +308,9 @@ a.box:hover{border-color:var(--cobalt)}
         <div><label for="pr-email">Email address</label><input id="pr-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
         <div><label for="pr-contact">Phone number (optional)</label><input id="pr-contact" type="tel" placeholder="Your contact number"></div>
         <div><label for="pr-extra">Anything else? (optional)</label><textarea id="pr-extra" rows="2" placeholder="Website features, photos or other details"></textarea></div>
-        <button class="btn" type="submit">Request my ₹100 website preview</button>
+        <button class="btn" id="previewSubmit" type="submit">Request my ₹100 website preview</button>
       </form>
+      <p class="fine" id="previewStatus" role="status" aria-live="polite"></p>
       <p class="fine"><b>How it works:</b> 1. Share your business details. 2. Pay ₹100 using the instructions we email you. 3. Receive your personalised website preview within one day after payment and all required details are received. Webly will reply with the ₹100 payment instructions. This ₹100 fee is for a personalised preview only, not a complete live website. A complete website is quoted separately.</p>
     </div>
   </div>
@@ -456,17 +457,44 @@ function calc(){
   document.getElementById("go").href="mailto:webly.designs1@gmail.com?subject="+encodeURIComponent("Webly website quote request")+"&body="+encodeURIComponent(m);
 }
 document.getElementById("quote").addEventListener("change",calc);
-document.getElementById("previewForm").addEventListener("submit",function(e){
+document.getElementById("previewForm").addEventListener("submit",async function(e){
   e.preventDefault();
-  var fields=[
-    ["Name","pr-name"],["Business","pr-business"],["Category","pr-type"],["Location","pr-location"],
-    ["Products / services","pr-details"],["Preferred style","pr-style"],["Email","pr-email"],
-    ["Phone","pr-contact"],["Additional details","pr-extra"]
-  ];
-  var body="Hello Webly, I would like to request a customised website preview for ₹100.\\n\\n";
-  fields.forEach(function(f){body+=f[0]+": "+(document.getElementById(f[1]).value||"Not provided")+"\\n";});
-  body+="\\nPlease send me the ₹100 payment instructions. I understand the personalised preview will be delivered within one day after payment and all required details are confirmed.";
-  window.location.href="mailto:webly.designs1@gmail.com?subject="+encodeURIComponent("₹100 custom website preview request")+"&body="+encodeURIComponent(body);
+  var form=document.getElementById("previewForm");
+  var status=document.getElementById("previewStatus");
+  var button=document.getElementById("previewSubmit");
+  var data={
+    name:document.getElementById("pr-name").value.trim(),
+    business:document.getElementById("pr-business").value.trim(),
+    business_type:document.getElementById("pr-type").value,
+    location:document.getElementById("pr-location").value.trim(),
+    products_or_services:document.getElementById("pr-details").value.trim(),
+    preferred_style:document.getElementById("pr-style").value.trim(),
+    email:document.getElementById("pr-email").value.trim(),
+    phone:document.getElementById("pr-contact").value.trim(),
+    additional_details:document.getElementById("pr-extra").value.trim(),
+    _subject:"New ₹100 Webly website preview request",
+    _replyto:document.getElementById("pr-email").value.trim(),
+    _template:"table"
+  };
+  button.disabled=true;
+  button.textContent="Sending request…";
+  status.textContent="Please wait while we send your request.";
+  try{
+    var response=await fetch("https://formsubmit.co/ajax/webly.designs1@gmail.com",{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(data)
+    });
+    var result=await response.json();
+    if(!response.ok || result.success===false) throw new Error("Submission failed");
+    status.textContent="Your request has been submitted! Webly will contact you by email with the ₹100 payment instructions.";
+    form.reset();
+  }catch(error){
+    status.textContent="Sorry, we could not send your request. Please try again later or email webly.designs1@gmail.com.";
+  }finally{
+    button.disabled=false;
+    button.textContent="Request my ₹100 website preview";
+  }
 });
 
 var SITES=[
