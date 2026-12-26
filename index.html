@@ -230,6 +230,98 @@ a.box:hover{border-color:var(--cobalt)}
 @media(max-width:600px){.wa-launch{left:12px;bottom:12px}.wa-panel{left:10px;bottom:80px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 100px))}}
 @media(prefers-reduced-motion:reduce){.wa-panel.open{animation:none}.wa-thinking .wa-mini{animation:none}}
 
+
+/* Mobile-first refinement: comfortable spacing, readable type and no sideways page overflow */
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+img,svg,video,iframe{max-width:100%}
+button,input,select,textarea{font:inherit}
+.wrap{width:100%;padding-left:clamp(16px,4.5vw,24px);padding-right:clamp(16px,4.5vw,24px)}
+@media(max-width:799px){
+  body{font-size:16px;line-height:1.58}
+  .nav-shell{padding-left:16px;padding-right:16px}
+  nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:12px 0}
+  .logo{font-size:25px;gap:7px}
+  .logo svg{width:34px;height:34px}
+  .nav-wrap nav>.btn,nav>.btn{padding:10px 13px;font-size:14px;border-radius:10px}
+  nav ul{display:flex;order:3;width:100%;max-width:100%;gap:8px;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;justify-content:flex-start;padding:5px 1px 9px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  nav ul li{flex:0 0 auto}
+  nav ul a{display:block;padding:8px 11px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;white-space:nowrap}
+  .preview-strip{padding:10px 14px;gap:6px;font-size:13px;line-height:1.4}
+  .preview-strip span{font-size:10px}
+  .preview-strip b{max-width:100%}
+  .hero{padding:24px 0 42px}
+  .hero .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+  .hero h1{font-size:clamp(36px,10vw,50px);line-height:1.03;overflow-wrap:anywhere}
+  .hero p.lead{font-size:17px;line-height:1.55;margin:15px 0 21px}
+  .preview-stamp{max-width:100%;gap:9px;padding:11px;margin:16px 0 4px}
+  .preview-stamp>span{font-size:18px}
+  .preview-stamp strong{font-size:15px;min-width:0}
+  .preview-stamp small{font-size:13px}
+  .btns{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .btns .btn,.btn{width:100%;min-height:46px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 15px;font-size:15px;white-space:normal}
+  .mock{transform:none;width:100%;min-width:0}
+  .mock .body{padding:16px}
+  .mock .row{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .mock .row span{padding:11px 4px;font-size:12px;overflow-wrap:anywhere}
+  section{padding:42px 0}
+  main>section.on{padding-top:20px}
+  h2{font-size:clamp(27px,7.5vw,36px);line-height:1.1}
+  .sub{margin:10px 0 22px}
+  .svc,.ind,.plans,.tst,.work,.quote,.about{grid-template-columns:minmax(0,1fr);gap:13px}
+  .svc{grid-template-columns:minmax(0,1fr)}
+  .box{padding:18px;border-radius:14px}
+  .box h3{font-size:21px}
+  ol.steps{grid-template-columns:minmax(0,1fr);gap:16px}
+  .work{padding:16px}
+  .deepa{padding:20px}
+  .plans{grid-template-columns:minmax(0,1fr)}
+  .plan .price{font-size:34px}
+  .sum{padding:19px}
+  .sum .tot{font-size:40px}
+  .quote{display:grid}
+  fieldset{padding:11px 12px}
+  label.opt{align-items:flex-start;gap:8px;font-size:14px}
+  label.opt input{flex:0 0 18px}
+  .cmpw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.cmp{min-width:560px;font-size:14px}
+  .cmp th,.cmp td{padding:10px}
+  .tst blockquote{padding:16px}
+  .about{display:grid}
+  .av{width:88px;height:88px;border-radius:22px;font-size:42px}
+  .frm{width:100%;max-width:none}
+  .frm input,.frm select,.frm textarea{font-size:16px;min-height:46px}
+  #view{width:100%;padding-top:18px;padding-bottom:48px}
+  #view h1{font-size:clamp(32px,8.5vw,44px);line-height:1.08}
+  #view .ld{font-size:17px}
+  #view h2{font-size:25px;margin:27px 0 9px}
+  #view p,#view li{font-size:16px}
+  .page-visual{margin:18px 0 22px}
+  .page-visual img{aspect-ratio:16/9;max-height:240px}
+  .cta{padding:17px;margin:28px 0 10px}
+  .cta .btn{width:100%}
+  .rel{gap:7px}
+  .rel a{font-size:14px;padding:8px 11px}
+  .bc{font-size:13px;line-height:1.4}
+  .hub{padding-top:34px}
+  .footer-links{grid-template-columns:minmax(0,1fr);gap:8px}
+  .footer-links a{min-height:46px;padding:11px 13px}
+  footer{padding:22px 0 90px}
+  .fab{right:10px;bottom:10px;max-width:calc(50vw - 18px);padding:10px 12px;font-size:13px}
+}
+@media(max-width:380px){
+  .wrap{padding-left:14px;padding-right:14px}
+  .nav-shell{padding-left:12px;padding-right:12px}
+  .logo{font-size:23px}
+  .nav-wrap nav>.btn,nav>.btn{font-size:13px;padding:9px 10px}
+  .mock .info{font-size:12px;flex-wrap:wrap}
+  .offer-top{align-items:flex-start;flex-wrap:wrap;gap:9px;padding:12px}
+  .offer-price{font-size:36px}
+  .wa-launch{width:52px;height:52px}
+}
+@media(min-width:800px){
+  .nav-shell{max-width:1480px}
+}
+
 </style>
   <link rel="icon" type="image/svg+xml" href="/webly/favicon.svg?v=2">
 <link rel="shortcut icon" href="/webly/favicon.svg?v=2">
