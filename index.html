@@ -444,7 +444,7 @@ document.getElementById("previewForm").addEventListener("submit",function(e){
   var body="Hello Webly, I would like to request a customised website preview for ₹10.\\n\\n";
   fields.forEach(function(f){body+=f[0]+": "+(document.getElementById(f[1]).value||"Not provided")+"\\n";});
   body+="\\nPlease send me the payment instructions. I understand the preview will be delivered within one day after payment and all required details are confirmed.";
-  window.location.href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("₹10 custom website preview request")+" &body="+encodeURIComponent(body);
+  window.location.href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("₹10 custom website preview request")+"&body="+encodeURIComponent(body);
 });
 
 var SITES=[
