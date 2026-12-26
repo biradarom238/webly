@@ -214,7 +214,7 @@ a.box:hover{border-color:var(--cobalt)}
 .wa-orb{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#4285f4,#9b72cb,#d96570,#f4b400,#34a853,#4285f4);color:#fff;font-size:21px}
 .wa-headcopy{flex:1;min-width:0}.wa-headcopy strong{display:block;font:800 17px "Bricolage Grotesque",sans-serif}.wa-headcopy small{color:var(--muted);font-size:12px}
 .wa-close{border:0;background:transparent;color:var(--ink);font-size:25px;cursor:pointer;padding:2px 7px}
-.wa-messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.wa-messages{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px;display:flex;flex-direction:column;gap:12px}
 .wa-msg{max-width:88%;padding:11px 13px;border-radius:15px;font-size:14px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .wa-msg.bot{align-self:flex-start;background:var(--soft);border-bottom-left-radius:5px}
 .wa-msg.user{align-self:flex-end;background:var(--cobalt);color:#fff;border-bottom-right-radius:5px}
@@ -671,10 +671,10 @@ calc();
 <div id="webly-assistant">
   <button class="wa-launch" id="wa-open" type="button" aria-label="Open Webly assistant" aria-expanded="false"><span class="wa-launch-inner"><span class="wa-spark" aria-hidden="true">✦</span></span></button>
   <section class="wa-panel" id="wa-panel" role="dialog" aria-label="Webly assistant" aria-modal="false">
-    <div class="wa-head"><div class="wa-orb" aria-hidden="true">✦</div><div class="wa-headcopy"><strong>Webly Assistant</strong><small>Preview mode · Ask about Webly</small></div><button class="wa-close" id="wa-close" type="button" aria-label="Close assistant">×</button></div>
-    <div class="wa-messages" id="wa-messages" aria-live="polite"><div class="wa-msg bot">Hi! I’m the Webly Assistant preview. Ask me about our website services, pricing, ₹10 personalised preview, or how to contact Webly.</div></div>
+    <div class="wa-head"><div class="wa-orb" aria-hidden="true">✦</div><div class="wa-headcopy"><strong>Webly Assistant</strong><small>Ask about Webly</small></div><button class="wa-close" id="wa-close" type="button" aria-label="Close assistant">×</button></div>
+    <div class="wa-messages" id="wa-messages" aria-live="polite"><div class="wa-msg bot">Hi! I’m the Webly Assistant. Ask me about our website services, pricing, ₹10 personalised preview, or how to contact Webly.</div></div>
     <form class="wa-form" id="wa-form"><input class="wa-input" id="wa-input" type="text" maxlength="500" placeholder="Ask Webly something…" autocomplete="off" aria-label="Your message" required><button class="wa-send" id="wa-send" type="submit" aria-label="Send message">➤</button></form>
-    <div class="wa-note">Preview assistant · Answers are built in, not live AI responses.</div>
+    <div class="wa-note">Free built-in answers · No API key needed · Not live AI</div>
   </section>
 </div>
 <script>
@@ -694,7 +694,7 @@ calc();
     if(/contact|email|gmail|phone|reach|talk|quote/.test(s))return "You can contact Webly at webly.designs1@gmail.com. You can also use the Get a free quote or Contact section on this website.";
     if(/where|based|india|location/.test(s))return "Webly is based in India and works with local businesses. Share your business location in the website enquiry form so the team can understand your needs.";
     if(/hello|hi|hey|good morning|good evening/.test(s))return "Hello! What would you like to know about Webly—our services, prices, or the ₹10 personalised preview?";
-    return "I’m the Webly Assistant preview, so I can answer common questions about Webly’s services, pricing, and personalised preview. For anything else, please email webly.designs1@gmail.com and the team can help.";
+    return "I’m the Webly Assistant. I can answer common questions about Webly’s services, pricing, and personalised preview. For anything else, please email webly.designs1@gmail.com and the team can help.";
   }
   form.addEventListener("submit",function(e){
     e.preventDefault();var q=input.value.trim();if(!q||send.disabled)return;
