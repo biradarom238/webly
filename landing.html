@@ -79,7 +79,7 @@ footer{padding:28px 0;color:#7c86a1;font-size:12px}.foot{display:flex;justify-co
 <label>What do you offer?<textarea name="details" rows="3" placeholder="Products, services or features you'd like on the website"></textarea></label>
 <label>Your email<input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
 <button class="btn yellow" type="submit">Request my ₹100 preview →</button>
-<p class="form-note">This opens an email to Webly with your details. We will reply with payment instructions. No payment is taken on this page.</p>
+<p class="form-note" id="formStatus" role="status" aria-live="polite">Your details will be sent securely to Webly by email. No payment is taken on this page.</p><input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
 </form></div></div></section>
 <section><div class="wrap"><div class="section-head"><div class="eyebrow">Good to know</div><h2>Questions, answered.</h2></div><div class="faq">
 <details><summary>Is the ₹100 preview a complete website?</summary><p>No. It is a personalised preview to help you see a possible direction for your business. A complete website is quoted separately.</p></details>
@@ -92,11 +92,45 @@ footer{padding:28px 0;color:#7c86a1;font-size:12px}.foot{display:flex;justify-co
 </main>
 <footer><div class="wrap foot"><span>© 2026 Webly. Websites designed around your business.</span><span><a href="mailto:webly.design@gmail.com">webly.design@gmail.com</a>　·　<a href="index.html">Visit the main Webly website</a></span></div></footer>
 <script>
-document.getElementById("previewForm").addEventListener("submit",function(e){
+document.getElementById("previewForm").addEventListener("submit",async function(e){
  e.preventDefault();
- const d=new FormData(e.currentTarget);
- const lines=["Hello Webly, I would like to request a personalised website preview for ₹100.","","Name: "+d.get("name"),"Business: "+d.get("business"),"Business type: "+d.get("type"),"Location: "+(d.get("location")||"Not provided"),"What the business offers: "+(d.get("details")||"Not provided"),"Email: "+d.get("email"),"","Please send me the payment instructions. I understand the preview is delivered within one day after payment and all required details are confirmed."];
- location.href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("₹100 personalised website preview request")+"&body="+encodeURIComponent(lines.join("\n"));
+ const form=e.currentTarget;
+ const button=form.querySelector('button[type="submit"]');
+ const status=document.getElementById("formStatus");
+ const d=new FormData(form);
+ const payload={
+  name:d.get("name"),
+  business:d.get("business"),
+  business_type:d.get("type"),
+  location:d.get("location")||"Not provided",
+  products_or_services:d.get("details")||"Not provided",
+  email:d.get("email"),
+  _subject:"New ₹100 Webly website preview request",
+  _replyto:d.get("email"),
+  _template:"table",
+  _honey:d.get("_honey")||""
+ };
+ button.disabled=true;
+ button.textContent="Sending your request…";
+ status.textContent="Sending your details to Webly. Please wait.";
+ try{
+  const response=await fetch("https://formsubmit.co/ajax/webly.design@gmail.com",{
+   method:"POST",
+   headers:{"Content-Type":"application/json","Accept":"application/json"},
+   body:JSON.stringify(payload)
+  });
+  const result=await response.json();
+  if(!response.ok || result.success===false){
+   throw new Error(result.message||"The form service could not accept the request.");
+  }
+  status.textContent="Your request has been submitted! Webly will contact you by email with the ₹100 payment instructions.";
+  form.reset();
+ }catch(error){
+  status.textContent="Sorry, your request could not be sent. Please try again later or email webly.design@gmail.com.";
+ }finally{
+  button.disabled=false;
+  button.textContent="Request my ₹100 preview →";
+ }
 });
 </script>
 </body>
