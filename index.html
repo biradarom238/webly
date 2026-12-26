@@ -207,7 +207,7 @@ a.box:hover{border-color:var(--cobalt)}
 .wa-launch{position:fixed;left:18px;bottom:18px;z-index:40;width:58px;height:58px;border:0;border-radius:50%;cursor:pointer;background:conic-gradient(from 20deg,#4285f4,#9b72cb,#d96570,#f4b400,#34a853,#4285f4);box-shadow:0 6px 22px #18245a45;padding:3px}
 .wa-launch-inner{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:var(--card);color:var(--ink)}
 .wa-spark{font-size:27px;line-height:1;background:linear-gradient(120deg,#4285f4 10%,#9b72cb 42%,#d96570 68%,#f4b400 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.wa-panel{position:fixed;left:18px;bottom:88px;z-index:41;width:min(390px,calc(100vw - 36px));height:min(560px,calc(100dvh - 120px));display:none;flex-direction:column;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);box-shadow:0 18px 55px #10183b38}
+.wa-panel{position:fixed;inset:0;z-index:41;width:100vw;height:100dvh;min-height:100dvh;display:none;flex-direction:column;overflow:hidden;border:0;border-radius:0;background:var(--card);color:var(--ink);box-shadow:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .wa-panel.open{display:flex;animation:wa-in .2s ease-out}
 @keyframes wa-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 .wa-head{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid var(--line);background:var(--soft)}
@@ -227,7 +227,7 @@ a.box:hover{border-color:var(--cobalt)}
 .wa-send{width:43px;height:43px;border:0;border-radius:50%;background:var(--cobalt);color:white;font-size:20px;cursor:pointer}
 .wa-send:disabled{opacity:.5;cursor:wait}
 .wa-note{padding:0 14px 10px;text-align:center;color:var(--muted);font-size:10px;background:var(--card)}
-@media(max-width:600px){.wa-launch{left:12px;bottom:12px}.wa-panel{left:10px;bottom:80px;width:calc(100vw - 20px);height:min(570px,calc(100dvh - 100px))}}
+@media(max-width:600px){.wa-launch{left:12px;bottom:12px}.wa-panel{inset:0;width:100vw;height:100dvh;min-height:100dvh;border-radius:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}}
 @media(prefers-reduced-motion:reduce){.wa-panel.open{animation:none}.wa-thinking .wa-mini{animation:none}}
 
 
