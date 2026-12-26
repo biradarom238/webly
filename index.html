@@ -172,6 +172,7 @@ a.box:hover{border-color:var(--cobalt)}
       webly
     </a>
     <ul>
+      <li><a href="#preview-request">₹10 preview</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#industries">Industries</a></li>
       <li><a href="#pricing">Pricing</a></li>
@@ -189,7 +190,8 @@ a.box:hover{border-color:var(--cobalt)}
       <h1>Websites that bring local customers through the door.</h1>
       <p class="lead">Webly designs fast, mobile-friendly websites for shops, clinics, salons, cafés and tutors, with ordering features and enquiries by email.</p>
       <div class="btns">
-        <a class="btn" href="#quote">Get a free quote</a>
+        <a class="btn" href="#preview-request">Get a custom preview — ₹10</a>
+        <a class="btn alt" href="#quote">Get a free quote</a>
       </div>
       <p class="for">Based in India. Clear prices in rupees, no hidden costs.</p>
     </div>
@@ -267,6 +269,28 @@ a.box:hover{border-color:var(--cobalt)}
         <a class="btn" href="#quote">Build a ₹1 lakh quote</a><p><a class="btn alt" href="bespoke-demo.html" target="_blank" rel="noopener">View Bespoke demo ↗</a></p></div>
     </div>
     <p class="fine">These are starting project levels, not guaranteed fixed prices. Final scope, integrations, hosting and ongoing support are agreed in writing before work starts.</p>
+  </div>
+</section>
+
+<section id="preview-request">
+  <div class="wrap">
+    <h2>See your business with a website — for just ₹10</h2>
+    <p class="sub">Tell us about your business. Webly will create a personalised website preview and email it to you within one day after your details and ₹10 payment are confirmed.</p>
+    <div class="box">
+      <form class="frm" id="previewForm">
+        <div><label for="pr-name">Your name</label><input id="pr-name" required autocomplete="name" placeholder="Your name"></div>
+        <div><label for="pr-business">Business name</label><input id="pr-business" required placeholder="Your business name"></div>
+        <div><label for="pr-type">Business category</label><select id="pr-type"><option>Supermarket or grocery</option><option>Retail shop</option><option>Restaurant or café</option><option>Salon or spa</option><option>Clinic</option><option>Tutor or coaching</option><option>Other</option></select></div>
+        <div><label for="pr-location">Business location</label><input id="pr-location" required placeholder="Area, city"></div>
+        <div><label for="pr-details">What do you sell or offer?</label><textarea id="pr-details" rows="3" required placeholder="Products, services, popular items, prices…"></textarea></div>
+        <div><label for="pr-style">Preferred website style or colours</label><input id="pr-style" placeholder="For example: modern, clean, blue and white"></div>
+        <div><label for="pr-email">Email address</label><input id="pr-email" type="email" required autocomplete="email" placeholder="you@example.com"></div>
+        <div><label for="pr-contact">Phone number (optional)</label><input id="pr-contact" type="tel" placeholder="Your contact number"></div>
+        <div><label for="pr-extra">Anything else? (optional)</label><textarea id="pr-extra" rows="2" placeholder="Website features, photos or other details"></textarea></div>
+        <button class="btn" type="submit">Email my ₹10 preview request</button>
+      </form>
+      <p class="fine"><b>How it works:</b> Send your details by email. Webly will reply with the ₹10 payment instructions. Your personalised preview will be sent within one day after payment and all required details are received. This fee is for a preview only; a complete website is quoted separately.</p>
+    </div>
   </div>
 </section>
 
@@ -410,6 +434,19 @@ function calc(){
   document.getElementById("go").href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("Webly website quote request")+"&body="+encodeURIComponent(m);
 }
 document.getElementById("quote").addEventListener("change",calc);
+document.getElementById("previewForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var fields=[
+    ["Name","pr-name"],["Business","pr-business"],["Category","pr-type"],["Location","pr-location"],
+    ["Products / services","pr-details"],["Preferred style","pr-style"],["Email","pr-email"],
+    ["Phone","pr-contact"],["Additional details","pr-extra"]
+  ];
+  var body="Hello Webly, I would like to request a customised website preview for ₹10.\\n\\n";
+  fields.forEach(function(f){body+=f[0]+": "+(document.getElementById(f[1]).value||"Not provided")+"\\n";});
+  body+="\\nPlease send me the payment instructions. I understand the preview will be delivered within one day after payment and all required details are confirmed.";
+  window.location.href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("₹10 custom website preview request")+" &body="+encodeURIComponent(body);
+});
+
 var SITES=[
  {t:"Kirana",u:"sharmakirana.in",n:"Sharma Kirana",m:"Home  Shop  Offers  Contact",g:"Fresh groceries, delivered in 30 minutes",r:"4.8 from 212 reviews",k:["Atta and rice","Fresh veg","Snacks"],h:"Open 7 am to 10 pm",a:"Near Main Market",b:"Order on WhatsApp",c:"#0F5B3A"},
  {t:"Clinic",u:"mehtadental.in",n:"Mehta Dental Clinic",m:"Home  Services  Doctors  Book",g:"Gentle dental care for the whole family",r:"4.9 from 164 reviews",k:["Check-ups","Braces","Whitening"],h:"Mon to Sat, 10 am to 7 pm",a:"Station Road",b:"Book an appointment",c:"#0B7A8A"},
@@ -480,7 +517,7 @@ var P={
 ['How we work','We keep each project small and focused. You talk directly to the person building your site, share your content once, and see a preview before you commit.'],
 ['Get in touch','Email webly.design@gmail.com. We usually reply within one working day.']]}
 };
-var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],'custom-advanced':['Custom & advanced','Advanced website project levels from ₹25,000 to ₹1,00,000'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Email us at webly.design@gmail.com']};
+var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],'custom-advanced':['Custom & advanced','Advanced website project levels from ₹25,000 to ₹1,00,000'],'preview-request':['₹10 website preview','Request a personalised website preview for your business'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Email us at webly.design@gmail.com']};
 var PAR={'web-design':'services','online-ordering':'services','care-plans':'services','for-shops':'industries','for-clinics':'industries','for-salons':'industries','for-cafes':'industries','launch-guide':'process','about-webly':'about'};
 function crumbs(h,p,sc){
   var a=['<li><a href="#top">Home</a></li>'],par=p&&PAR[h];
