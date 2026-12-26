@@ -151,6 +151,16 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1.5p
 .rel a{border:1.5px solid var(--line);background:var(--card);padding:6px 14px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
 .fl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:14px}
 .fl a{font-weight:600;color:var(--ink)}
+.fl{display:grid;grid-template-columns:1fr;gap:24px;margin:0}
+.footer-group h3{font:800 19px "Bricolage Grotesque",sans-serif;color:var(--ink);margin:0 0 12px}
+.footer-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.footer-links a{display:flex;align-items:center;min-height:48px;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);font-weight:600;text-decoration:none;line-height:1.35}
+.footer-links a:hover,.footer-links a:focus-visible{border-color:var(--cobalt);background:var(--soft)}
+.page-visual{margin:24px 0 30px;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+.page-visual img{display:block;width:100%;max-height:330px;aspect-ratio:16/7;object-fit:cover}
+@media(max-width:600px){.footer-links{grid-template-columns:1fr 1fr}.footer-links a{font-size:15px;padding:10px;min-height:54px}}
+@media(max-width:380px){.footer-links{grid-template-columns:1fr}}
+
 main>section{display:none}
 main>section.on{display:block;padding-top:28px}
 .bc{padding-top:6px;padding-bottom:4px;font-size:15px;color:var(--muted)}
@@ -443,7 +453,7 @@ a.box:hover{border-color:var(--cobalt)}
 <div id="view" class="wrap" hidden></div>
 
 <a class="fab" href="#preview-request">Get your ₹10 limited preview →</a>
-<footer><div class="wrap"><div class="fl" id="fl"></div><p style="margin:10px 0"><a href="landing.html">Visit the Webly launch page</a></p>© Webly. All rights reserved.</div></footer>
+<footer><div class="wrap"><h2 style="font-size:25px;margin:0 0 18px">Explore Webly</h2><div class="fl" id="fl" aria-label="More Webly pages"></div><p style="margin:22px 0 10px"><a href="landing.html">Visit the Webly launch page</a></p>© Webly. All rights reserved.</div></footer>
 
 <script>
 function rs(n){return "₹"+n.toLocaleString("en-IN")}
@@ -573,6 +583,18 @@ var P={
 ['How we work','We keep each project small and focused. You talk directly to the person building your site, share your content once, and see a preview before you commit.'],
 ['Get in touch','Email webly.designs1@gmail.com. We usually reply within one working day.']]}
 };
+var PAGE_IMAGES={
+ 'web-design':{src:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=85',alt:'Website design displayed on a laptop screen'},
+ 'online-ordering':{src:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1400&q=85',alt:'Customer making an online purchase'},
+ 'for-shops':{src:'https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=85',alt:'Welcoming retail shop interior'},
+ 'for-clinics':{src:'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85',alt:'Modern, welcoming clinic interior'},
+ 'for-salons':{src:'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=85',alt:'Bright and modern hair salon'},
+ 'for-cafes':{src:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1400&q=85',alt:'Warm cafe interior with seating'},
+ 'care-plans':{src:'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1400&q=85',alt:'Planning and reviewing ongoing website work'},
+ 'launch-guide':{src:'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=85',alt:'Organised workspace ready for a project'},
+ 'guides':{src:'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1400&q=85',alt:'Notebook and pen for business planning'},
+ 'about-webly':{src:'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1400&q=85',alt:'Small team working together'}
+};
 var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],'custom-advanced':['Custom & advanced','Advanced website project levels from ₹25,000 to ₹1,00,000'],'preview-request':['₹10 limited website preview','Request a personalised website preview for your business'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Email us at webly.designs1@gmail.com']};
 var PAR={'web-design':'services','online-ordering':'services','care-plans':'services','for-shops':'industries','for-clinics':'industries','for-salons':'industries','for-cafes':'industries','launch-guide':'process','about-webly':'about'};
 function crumbs(h,p,sc){
@@ -584,14 +606,14 @@ function crumbs(h,p,sc){
 document.getElementById('hub').innerHTML='<h2>Explore Webly</h2><div class="svc">'+Object.keys(SEC).map(function(k){return '<a class="box" href="#'+k+'"><h3>'+SEC[k][0]+'</h3><p>'+SEC[k][1]+'</p></a>'}).join('')+'</div>';
 var v=document.getElementById('view'),keys=Object.keys(P);
 function links(skip){return keys.filter(function(k){return k!==skip}).map(function(k){return '<a href="#'+k+'">'+P[k].n+'</a>'}).join('')}
-document.getElementById('fl').innerHTML=Object.keys(SEC).map(function(k){return '<a href="#'+k+'">'+SEC[k][0]+'</a>'}).join('')+links('');
+document.getElementById('fl').innerHTML='<section class="footer-group" aria-labelledby="footer-main-pages"><h3 id="footer-main-pages">Main website pages</h3><div class="footer-links">'+Object.keys(SEC).map(function(k){return '<a href="#'+k+'">'+SEC[k][0]+'</a>'}).join('')+'</div></section><section class="footer-group" aria-labelledby="footer-special-pages"><h3 id="footer-special-pages">Specialist pages</h3><div class="footer-links">'+keys.map(function(k){return '<a href="#'+k+'">'+P[k].n+'</a>'}).join('')+'</div></section>';
 function route(){
   var h=location.hash.slice(1),p=P[h],sc=SEC[h],home=!p&&!sc,bc=document.getElementById('bc');
   document.querySelector('.hero').hidden=!home;
   document.querySelector('main').hidden=!sc;document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id===h)});bc.hidden=home;if(!home)bc.innerHTML=crumbs(h,p,sc);
   v.hidden=!p;
   if(p){
-    v.innerHTML='<h1>'+p.t+'</h1><p class="ld">'+p.l+'</p>'+p.s.map(function(s){return '<h2>'+s[0]+'</h2>'+(Array.isArray(s[1])?'<ul>'+s[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+s[1]+'</p>')}).join('')+'<div class="cta"><h2>Ready to start?</h2><a class="btn sun" href="#quote">Get a free quote</a></div><h2>More pages</h2><div class="rel">'+links(h)+'</div>';
+    var pic=PAGE_IMAGES[h];v.innerHTML='<h1>'+p.t+'</h1><p class="ld">'+p.l+'</p>'+(pic?'<figure class="page-visual"><img src="'+pic.src+'" alt="'+pic.alt+'" loading="lazy"></figure>':'')+p.s.map(function(s){return '<h2>'+s[0]+'</h2>'+(Array.isArray(s[1])?'<ul>'+s[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+s[1]+'</p>')}).join('')+'<div class="cta"><h2>Ready to start?</h2><a class="btn sun" href="#quote">Get a free quote</a></div><h2>More pages</h2><div class="rel">'+links(h)+'</div>';
     document.title=p.n+' | Webly';window.scrollTo(0,0);
   }else{
     document.title=sc?sc[0]+' | Webly':'Webly: websites for local businesses';
