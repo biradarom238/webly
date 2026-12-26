@@ -344,7 +344,7 @@ a.box:hover{border-color:var(--cobalt)}
         <h3>Your estimate</h3>
         <div class="tot" id="tot">₹4,000</div>
         <p id="sumTxt">One-page website</p>
-        <a class="btn sun" id="go" href="mailto:webly.design@gmail.com">Email this quote</a>
+        <a class="btn sun" id="go" href="mailto:webly.designs1@gmail.com">Email this quote</a>
       </aside>
     </div>
   </div>
@@ -430,7 +430,7 @@ a.box:hover{border-color:var(--cobalt)}
     </div>
     <div class="btns">
       
-      <a class="btn alt" style="color:#fff;border-color:#fff" href="mailto:webly.design@gmail.com">webly.design@gmail.com</a>
+      <a class="btn alt" style="color:#fff;border-color:#fff" href="mailto:webly.designs1@gmail.com">webly.designs1@gmail.com</a>
     </div>
   </div>
 </section>
@@ -453,7 +453,7 @@ function calc(){
   document.getElementById("tot").textContent=rs(tot);
   document.getElementById("sumTxt").textContent=parts.join(", ");
   var m="Hi Webly, I’d like a website. My estimate: "+parts.join(", ")+" (about "+rs(tot)+"). Can we talk?";
-  document.getElementById("go").href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("Webly website quote request")+"&body="+encodeURIComponent(m);
+  document.getElementById("go").href="mailto:webly.designs1@gmail.com?subject="+encodeURIComponent("Webly website quote request")+"&body="+encodeURIComponent(m);
 }
 document.getElementById("quote").addEventListener("change",calc);
 document.getElementById("previewForm").addEventListener("submit",function(e){
@@ -466,7 +466,7 @@ document.getElementById("previewForm").addEventListener("submit",function(e){
   var body="Hello Webly, I would like to request a customised website preview for ₹100.\\n\\n";
   fields.forEach(function(f){body+=f[0]+": "+(document.getElementById(f[1]).value||"Not provided")+"\\n";});
   body+="\\nPlease send me the ₹100 payment instructions. I understand the personalised preview will be delivered within one day after payment and all required details are confirmed.";
-  window.location.href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("₹100 custom website preview request")+"&body="+encodeURIComponent(body);
+  window.location.href="mailto:webly.designs1@gmail.com?subject="+encodeURIComponent("₹100 custom website preview request")+"&body="+encodeURIComponent(body);
 });
 
 var SITES=[
@@ -484,7 +484,7 @@ function prev(i){
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)prev(+b.dataset.i)});
 document.getElementById("fs").addEventListener("click",function(){
   var t="Hi Webly, I’m "+(document.getElementById("fn").value||"a business owner")+". Business: "+document.getElementById("ft").value+". "+document.getElementById("fm").value;
-  window.location.href="mailto:webly.design@gmail.com?subject="+encodeURIComponent("New Webly enquiry")+"&body="+encodeURIComponent(t);
+  window.location.href="mailto:webly.designs1@gmail.com?subject="+encodeURIComponent("New Webly enquiry")+"&body="+encodeURIComponent(t);
 });
 var P={
 'web-design':{n:'Web design',t:'Website design for local businesses',l:'A website is a shop window that never closes. Webly designs clear, fast sites that explain what you do and make it easy to contact you.',s:[
@@ -537,9 +537,9 @@ var P={
 ['What we believe',['Every business deserves a professional website, whatever its size','Prices should be clear and agreed before work starts','Websites should be simple, fast and easy to use on a phone','You should always get a direct answer']],
 ['Who we work with','Shops, clinics, salons, caf\u00e9s, tutors, gyms and service businesses, mostly local and often new to having a website.'],
 ['How we work','We keep each project small and focused. You talk directly to the person building your site, share your content once, and see a preview before you commit.'],
-['Get in touch','Email webly.design@gmail.com. We usually reply within one working day.']]}
+['Get in touch','Email webly.designs1@gmail.com. We usually reply within one working day.']]}
 };
-var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],'custom-advanced':['Custom & advanced','Advanced website project levels from ₹25,000 to ₹1,00,000'],'preview-request':['₹100 website preview','Request a personalised website preview for your business'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Email us at webly.design@gmail.com']};
+var SEC={services:['Services','Web design, ordering sites and care plans'],process:['How it works','From first chat to launch'],industries:['Industries','Shops, clinics, salons, caf\u00e9s and more'],compare:['Why Webly','Webly compared with DIY builders and agencies'],pricing:['Pricing','Clear prices in rupees'],'custom-advanced':['Custom & advanced','Advanced website project levels from ₹25,000 to ₹1,00,000'],'preview-request':['₹100 website preview','Request a personalised website preview for your business'],quote:['Get a quote','Build an instant estimate'],promise:['Our promises','What you can count on'],about:['About','A small studio with direct answers'],faq:['FAQ','Answers to common questions'],contact:['Contact','Email us at webly.designs1@gmail.com']};
 var PAR={'web-design':'services','online-ordering':'services','care-plans':'services','for-shops':'industries','for-clinics':'industries','for-salons':'industries','for-cafes':'industries','launch-guide':'process','about-webly':'about'};
 function crumbs(h,p,sc){
   var a=['<li><a href="#top">Home</a></li>'],par=p&&PAR[h];
