@@ -751,7 +751,7 @@ document.getElementById('fl').innerHTML='<section class="footer-group" aria-labe
 function route(){
   var h=location.hash.slice(1),p=P[h],sc=SEC[h],home=!p&&!sc,bc=document.getElementById('bc');
   document.querySelector('.hero').hidden=!home;
-  document.querySelector('main').hidden=!sc;document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id===h)});bc.hidden=home;if(!home)bc.innerHTML=crumbs(h,p,sc);
+  document.querySelector('main').hidden=!!p||!sc;document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id===h)});bc.hidden=home;if(!home)bc.innerHTML=crumbs(h,p,sc);
   v.hidden=!p;
   if(p){
     var pic=PAGE_IMAGES[h];v.innerHTML='<h1>'+p.t+'</h1><p class="ld">'+p.l+'</p>'+(pic?'<figure class="page-visual"><img src="'+pic.src+'" alt="'+pic.alt+'" loading="lazy"></figure>':'')+p.s.map(function(s){return '<h2>'+s[0]+'</h2>'+(Array.isArray(s[1])?'<ul>'+s[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+s[1]+'</p>')}).join('')+'<div class="cta"><h2>Ready to start?</h2><a class="btn sun" href="#quote">Get a free quote</a></div><h2>More pages</h2><div class="rel">'+links(h)+'</div>';
