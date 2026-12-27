@@ -764,6 +764,13 @@ function route(){
     if(sc){requestAnimationFrame(function(){var target=document.getElementById(h);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});});}else{window.scrollTo(0,0);}
   }
 }
+document.addEventListener('click',function(e){
+  var link=e.target.closest('a[href="#growth-partnership"]');
+  if(!link)return;
+  e.preventDefault();
+  if(location.hash==='#growth-partnership'){route();}
+  else{location.hash='growth-partnership';}
+});
 window.addEventListener('hashchange',route);
 route();
 prev(0);
