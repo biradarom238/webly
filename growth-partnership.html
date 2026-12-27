@@ -42,7 +42,7 @@
 document.getElementById('growthApplyForm').addEventListener('submit',function(e){
   e.preventDefault();
   var d=new FormData(e.currentTarget);
-  var body='Growth Partnership application\\n\\n'+Array.from(d.entries()).filter(function(x){return x[0]!=='consent'}).map(function(x){return x[0]+': '+x[1]}).join('\\n');
+  var body='Growth Partnership application\n\n'+Array.from(d.entries()).filter(function(x){return x[0]!=='consent'}).map(function(x){return x[0]+': '+x[1]}).join('\n');
   var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('webly.designs1@gmail.com')+'&su='+encodeURIComponent('Webly Growth Partnership application')+'&body='+encodeURIComponent(body);
   window.location.href=url;
 });
