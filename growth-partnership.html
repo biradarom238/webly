@@ -21,7 +21,7 @@
 <section class="panel"><h2>Applications, support and leaving</h2><ul><li>Applying is free. Webly reviews every application and may request more information or business documents.</li><li>Each branch needs a separate agreement. Webly decides eligibility and terms based on the business and number of branches.</li><li>Support priority depends on the shop's plan. Major upgrades may cost extra as set out in the agreement.</li><li>A shop may leave with 30 days' notice. The agreement must explain outstanding payments, website handover and ongoing services. Webly may end the partnership for a serious agreement breach, fraud or misuse.</li></ul></section>
 <section class="panel"><h2>Cancellations and the limited launch offer</h2><ul><li>Through 4 January 2027, the limited launch offer waives the cancellation commission for qualifying partner shops.</li><li>From 5 January 2027, a proposed cancellation commission of 2% of the cancelled order value, paid by the shop, applies only where this future rule is clearly included in the shop agreement.</li><li>The shop handles customer refunds. The agreement must explain how cancelled, unpaid, refunded and disputed orders are recorded.</li></ul></section>
 <section class="panel"><h2>Important before applying</h2><p>This is a proposed commercial programme, not an automatic payment service or a signed legal contract. Commission timing, order value, cancellations, refunds, taxes, gateway settlement, website ownership and exit terms must be confirmed in a written agreement. Payment-gateway availability and legal requirements must be checked before accepting live payments.</p></section>
-<section class="formbox" id="apply"><span class="tag">Free application</span><h2>Apply for the Growth Partnership</h2><p>Complete the details below. Your email app will open with the application ready for you to review and send to Webly.</p>
+<section class="formbox" id="apply"><span class="tag">Free application</span><h2>Apply for the Growth Partnership</h2><p>Complete the details below. Gmail will open with your application filled in. Review it and press Send.</p>
 <form id="growthApplyForm">
 <label for="business">Shop / business name</label><input id="business" name="business" required maxlength="120">
 <label for="owner">Owner name</label><input id="owner" name="owner" required maxlength="120">
@@ -34,11 +34,17 @@
 <label for="notes">Anything else Webly should know?</label><textarea id="notes" name="notes" rows="3"></textarea>
 <label class="check"><input type="checkbox" name="consent" required><span>I understand this is an application only. No partnership or payment split starts unless Webly approves it and both sides sign an agreement.</span></label>
 <button class="btn" type="submit">Prepare application email</button>
-<p class="note">This opens an email for you to review and send. It does not automatically submit or approve an application.</p>
+<p class="note">Gmail opens with the details filled in. You must press Send; the form does not submit automatically or approve an application.</p>
 </form></section>
 </main>
 <footer class="footer"><div class="wrap">© Webly · <a href="index.html">Main website</a></div></footer>
 <script>
-document.getElementById('growthApplyForm').addEventListener('submit',function(e){e.preventDefault();var d=new FormData(e.currentTarget);var body='Growth Partnership application\n\n'+Array.from(d.entries()).filter(function(x){return x[0]!=='consent'}).map(function(x){return x[0]+': '+x[1]}).join('\n');window.location.href='mailto:webly.designs1@gmail.com?subject='+encodeURIComponent('Webly Growth Partnership application')+'&body='+encodeURIComponent(body);});
+document.getElementById('growthApplyForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var d=new FormData(e.currentTarget);
+  var body='Growth Partnership application\\n\\n'+Array.from(d.entries()).filter(function(x){return x[0]!=='consent'}).map(function(x){return x[0]+': '+x[1]}).join('\\n');
+  var url='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent('webly.designs1@gmail.com')+'&su='+encodeURIComponent('Webly Growth Partnership application')+'&body='+encodeURIComponent(body);
+  window.location.href=url;
+});
 </script>
 </body></html>
