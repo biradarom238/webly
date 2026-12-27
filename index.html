@@ -778,16 +778,43 @@ calc();
   open.addEventListener("click",function(){toggle(!panel.classList.contains("open"));});
   close.addEventListener("click",function(){toggle(false);open.focus();});
   if(expand)expand.addEventListener("click",function(){var full=panel.classList.toggle("fullscreen");expand.textContent=full?"⤢":"⛶";expand.setAttribute("aria-label",full?"Exit full screen":"Make chat full screen");expand.title=full?"Exit full screen":"Make chat full screen";});
-  function bubble(text,kind){var el=document.createElement("div");el.className="wa-msg "+kind;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
+  function bubble(content,kind){var el=document.createElement("div");el.className="wa-msg "+kind;if(typeof content==="string"){el.textContent=content;}else{el.textContent=content.message;if(content.href&&content.label){var link=document.createElement("a");link.href=content.href;link.textContent=content.label;link.style.display="inline-block";link.style.marginTop="8px";link.style.fontWeight="700";link.style.color="inherit";link.style.textDecoration="underline";link.addEventListener("click",function(){toggle(false);});el.appendChild(document.createElement("br"));el.appendChild(link);}}messages.appendChild(el);messages.scrollTop=messages.scrollHeight;return el;}
   function answer(q){
-    var s=q.toLowerCase();
-    if(/price|cost|how much|₹|rupee|starter|business plan|premium/.test(s))return "Webly’s listed plans start at ₹2,200 for Starter after the launch discount. Other packages depend on the pages and features you need. The ₹50,000 Premium and ₹1,00,000 Bespoke projects are excluded from the 45% offer. You can use the Get a quote section for an estimate.";
-    if(/₹10|10 rupee|preview|personalised preview|personalized preview/.test(s))return "Webly offers a personalised website preview for ₹10 during the limited-edition launch offer. Use the “₹10 limited preview” section on this website to send your business details. Webly will email you the payment instructions after your request is submitted.";
-    if(/service|website|build|design|ordering|whatsapp|payment|google|maps/.test(s))return "Webly designs mobile-friendly websites for shops, clinics, salons, cafés, tutors and other local businesses. Services include website design, WhatsApp ordering, online payment integration, Google visibility setup, redesigns and care plans.";
-    if(/contact|email|gmail|phone|reach|talk|quote/.test(s))return "You can contact Webly at webly.designs1@gmail.com. You can also use the Get a free quote or Contact section on this website.";
-    if(/where|based|india|location/.test(s))return "Webly is based in India and works with local businesses. Share your business location in the website enquiry form so the team can understand your needs.";
-    if(/hello|hi|hey|good morning|good evening/.test(s))return "Hello! What would you like to know about Webly—our services, prices, or the ₹10 personalised preview?";
-    return "I’m the Webly Assistant. I can answer common questions about Webly’s services, pricing, and personalised preview. For anything else, please email webly.designs1@gmail.com and the team can help.";
+    var s=q.toLowerCase().trim();
+    function reply(message,href,label){return {message:message,href:href,label:label};}
+    if(/^(hi|hello|hey|good morning|good afternoon|good evening)[!. ]*$/.test(s))
+      return reply("Hello! Welcome to Webly. I can help you explore website services, compare prices, request a ₹10 personalised preview, or contact the team. What are you trying to do?","#services","Explore services");
+    if(/\b(price|prices|cost|costs|how much|rate|rates|pricing|budget|₹|rupee|rupees)\b/.test(s)){
+      if(/premium|bespoke|enterprise|100000|1,00,000/.test(s))return reply("The Enterprise / Bespoke project is ₹1,00,000. The ₹50,000 Premium and ₹1,00,000 Bespoke projects are excluded from the 45% launch offer. The final scope and deliverables are confirmed after discussing your requirements.","#custom-advanced","See advanced projects");
+      if(/online order|ordering|basket|cart|shop|store/.test(s))return reply("The Online Ordering plan starts at ₹11,000 (listed price ₹20,000 before the 45% offer). It includes product photos and prices, a basket, WhatsApp order sending and payment options.","#pricing","Compare plans");
+      if(/business|five|5 page|multi|multiple/.test(s))return reply("The Business plan starts at ₹5,500 (listed price ₹10,000 before the 45% offer) and includes up to 5 pages, photos and services, an email enquiry option, basic Google search setup and one change request.","#pricing","Compare plans");
+      return reply("Current starting prices: Starter ₹2,200 (one page), Business ₹5,500 (up to 5 pages), and Online Ordering ₹11,000. These are launch-offer prices after 45% off eligible plans. Care plans start at ₹1,500 per month. Domain and hosting are billed at cost. We take 50% upfront and the rest on launch.","#pricing","View all prices");
+    }
+    if(/\b(preview|₹10|10 rupee|ten rupee|sample website|demo website|try before|personalised|personalized)\b/.test(s))
+      return reply("You can request a personalised website preview for ₹10 during the limited launch offer. Fill in your name, business details, location and email. Webly emails payment instructions after you submit; the preview is sent within one day after your details and payment are confirmed. There is no need to commit to a full website.","#preview-request","Request the ₹10 preview");
+    if(/\b(quote|estimate|quotation|custom price|calculate|how much will my)\b/.test(s))
+      return reply("Use the quote builder to choose your page count and add-ons. It calculates an estimate, and Webly confirms the final price after discussing your needs.","#quote","Build your quote");
+    if(/\b(contact|email|gmail|reach|talk|speak|call|message|support)\b/.test(s))
+      return reply("Email Webly at webly.designs1@gmail.com, or use the contact section on this website. The site says replies usually arrive within one working day.","#contact","Contact Webly");
+    if(/\b(whatsapp|order|ordering|cart|basket|products|catalogue|catalog)\b/.test(s))
+      return reply("Webly can build product pages with photos and prices, a shopping basket, and a button that sends the customer's order to your WhatsApp. Payment options can also be discussed.","#services","See services");
+    if(/\b(payment|pay|upi|card|razorpay|bank transfer)\b/.test(s))
+      return reply("For website projects, Webly's stated payment schedule is 50% upfront and 50% when the site goes live. The site lists UPI, bank transfer and cash. Online payment integration for your customers can be added to a website.","#faq","Read payment FAQs");
+    if(/\b(domain|hosting|website address|\.in\b)\b/.test(s))
+      return reply("A domain such as yourshop.in is estimated at roughly ₹500–₹800 per year on the website. Domain and hosting are billed at cost; Webly can help set up a domain in your name.","#faq","Read FAQs");
+    if(/\b(time|timeline|how long|days|weeks|delivery)\b/.test(s))
+      return reply("A one-page website usually takes a few days after Webly receives your content. Larger websites usually take one to two weeks. Webly confirms a date before starting.","#faq","Read FAQs");
+    if(/\b(phone|mobile|responsive|screen|android|iphone)\b/.test(s))
+      return reply("Yes. Webly says every website is designed phone-first, so it is easy for customers to use on mobile screens.","#promise","See Webly's promises");
+    if(/\b(google|maps|search|found online|seo|reviews)\b/.test(s))
+      return reply("Webly offers Google visibility setup, including a Google Maps listing, a reviews link and basic search setup. This helps nearby customers find your business, but does not guarantee a particular Google ranking.","#services","See services");
+    if(/\b(service|services|what do you do|what does webly|website|websites|design|redesign|salon|clinic|cafe|café|shop|supermarket|tutor)\b/.test(s))
+      return reply("Webly creates mobile-friendly websites for local businesses. Services include business websites, WhatsApp ordering, online payments, Google visibility setup, redesigns and monthly care plans.","#services","Explore services");
+    if(/\b(change|update|edit|after launch|later)\b/.test(s))
+      return reply("Yes. The website says you can email Webly with changes later, or choose a care plan for monthly updates to prices, photos and offers.","#faq","Read FAQs");
+    if(/\b(45%|discount|offer|launch offer)\b/.test(s))
+      return reply("The website currently advertises 45% off eligible plans and add-ons. The ₹50,000 Premium and ₹1,00,000 Bespoke projects are excluded. Check the pricing section for the listed prices.","#pricing","See offer and prices");
+    return reply("I don't have enough information on that yet, and I don't want to guess. I can help with Webly's services, plans and prices, the ₹10 preview, quotes, timelines, payments or contact details. For a question outside those topics, email webly.designs1@gmail.com.","#contact","Ask Webly by email");
   }
   form.addEventListener("submit",function(e){
     e.preventDefault();var q=input.value.trim();if(!q||send.disabled)return;
