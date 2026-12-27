@@ -753,6 +753,8 @@ function route(){
   document.querySelector('.hero').hidden=!home;
   document.querySelector('main').hidden=!!p||!sc;document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id===h)});bc.hidden=home;if(!home)bc.innerHTML=crumbs(h,p,sc);
   v.hidden=!p;
+  v.style.display=p?'block':'none';
+  document.querySelector('main').style.display=p?'none':'';
   if(p){
     var pic=PAGE_IMAGES[h];v.innerHTML='<h1>'+p.t+'</h1><p class="ld">'+p.l+'</p>'+(pic?'<figure class="page-visual"><img src="'+pic.src+'" alt="'+pic.alt+'" loading="lazy"></figure>':'')+p.s.map(function(s){return '<h2>'+s[0]+'</h2>'+(Array.isArray(s[1])?'<ul>'+s[1].map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>':'<p>'+s[1]+'</p>')}).join('')+'<div class="cta"><h2>Ready to start?</h2><a class="btn sun" href="#quote">Get a free quote</a></div><h2>More pages</h2><div class="rel">'+links(h)+'</div>';
     if(h==='for-shops'){v.innerHTML+='<div class="cta"><h2>Explore a different way to launch</h2><p>Eligible shops can apply for the Webly Growth Partnership. The arrangement depends on business type, size and a written agreement.</p><a class="btn sun" href="#growth-partnership">Explore Growth Partnership</a></div>';}
