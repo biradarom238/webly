@@ -820,7 +820,7 @@ calc();
     e.preventDefault();var q=input.value.trim();if(!q||send.disabled)return;
     bubble(q,"user");input.value="";send.disabled=true;
     var thinking=document.createElement("div");thinking.className="wa-thinking";thinking.innerHTML='<span class="wa-mini" aria-hidden="true"></span><span>Thinking…</span>';messages.appendChild(thinking);messages.scrollTop=messages.scrollHeight;
-    window.setTimeout(function(){thinking.remove();bubble(answer(q),"bot");send.disabled=false;input.focus();},1050);
+    window.setTimeout(function(){thinking.remove();var response=answer(q);bubble(response,"bot");send.disabled=false;input.focus();if(response&&response.href){var destination=document.querySelector(response.href);if(destination){toggle(false);destination.scrollIntoView({behavior:"smooth",block:"start"});}}},1050);
   });
 })();
 </script>
