@@ -750,8 +750,7 @@ function route(){
     document.title=p.n+' | Webly';window.scrollTo(0,0);
   }else{
     document.title=sc?sc[0]+' | Webly':'Webly: websites for local businesses';
-    
-    window.scrollTo(0,0);
+    if(sc){requestAnimationFrame(function(){var target=document.getElementById(h);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});});}else{window.scrollTo(0,0);}
   }
 }
 window.addEventListener('hashchange',route);
@@ -820,7 +819,7 @@ calc();
     e.preventDefault();var q=input.value.trim();if(!q||send.disabled)return;
     bubble(q,"user");input.value="";send.disabled=true;
     var thinking=document.createElement("div");thinking.className="wa-thinking";thinking.innerHTML='<span class="wa-mini" aria-hidden="true"></span><span>Thinking…</span>';messages.appendChild(thinking);messages.scrollTop=messages.scrollHeight;
-    window.setTimeout(function(){thinking.remove();var response=answer(q);bubble(response,"bot");send.disabled=false;if(response&&response.href){var destination=document.querySelector(response.href);if(destination){toggle(false);window.setTimeout(function(){var top=destination.getBoundingClientRect().top+window.pageYOffset-18;window.scrollTo({top:Math.max(0,top),behavior:"smooth"});},180);}else{input.focus();}}else{input.focus();}},1050);
+    window.setTimeout(function(){thinking.remove();var response=answer(q);bubble(response,"bot");send.disabled=false;if(response&&response.href&&document.getElementById(response.href.slice(1))){toggle(false);if(location.hash!==response.href){location.hash=response.href;}else{route();}}else{input.focus();}},1050);
   });
 })();
 </script>
