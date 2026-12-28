@@ -816,6 +816,8 @@ function route(){
     if(sc){requestAnimationFrame(function(){var target=document.getElementById(h);if(target)target.scrollIntoView({behavior:"smooth",block:"start"});});}else{window.scrollTo(0,0);}
   }
 }
+// Explicitly handle the Payment menu route so it remains visible in the single-page navigation.
+document.querySelectorAll('a[href="#payment"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(location.hash!=='#payment'){history.pushState(null,'','#payment');}document.querySelector('.hero').hidden=true;document.querySelector('main').hidden=false;document.querySelector('main').style.display='';document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id==='payment');});document.getElementById('bc').hidden=false;document.getElementById('bc').innerHTML='<ol><li><a href="#top">Home</a></li><li aria-current="page">Payment</li></ol>';document.title='Payment | Webly';document.getElementById('payment').scrollIntoView({behavior:'smooth',block:'start'});});});
 window.addEventListener('hashchange',route);
 route();
 prev(0);
