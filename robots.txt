@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://biradarom238.github.io/webly/sitemap.xml
