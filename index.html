@@ -603,9 +603,15 @@ button,input,select,textarea{font:inherit}
     </div>
   </div>
 </section>
-<dialog id="payment-qr-dialog" aria-label="PhonePe payment QR code" onclick="if(event.target===this)this.close()">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=900x900&margin=2&data=upi%3A%2F%2Fpay%3Fpa%3D9986130409%40axl%26pn%3DBASAVARAJ%2520RAMARAO%2520BIRADAR%26mc%3D0000%26mode%3D02%26purpose%3D00" alt="Large PhonePe UPI payment QR code">
-  <button class="btn sun" type="button" onclick="document.getElementById('payment-qr-dialog').close()">Close</button>
+<dialog id="payment-qr-dialog" aria-label="PhonePe payment" onclick="if(event.target===this)this.close()">
+  <h2 style="font-size:27px;margin:4px auto 8px;text-align:center">Complete your payment</h2>
+  <p id="payment-dialog-amount" style="text-align:center;font-weight:800;font-size:22px;margin:0 0 12px">Scan this QR code</p>
+  <img id="payment-dialog-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=900x900&margin=2&data=upi%3A%2F%2Fpay%3Fpa%3D9986130409%40axl%26pn%3DBASAVARAJ%2520RAMARAO%2520BIRADAR%26mc%3D0000%26mode%3D02%26purpose%3D00" alt="PhonePe UPI payment QR code">
+  <p style="text-align:center">Scan with PhonePe, Google Pay or another UPI app. Check the recipient name before paying.</p>
+  <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+    <a id="payment-dialog-upi" class="btn" href="upi://pay?pa=9986130409%40axl&amp;pn=BASAVARAJ%20RAMARAO%20BIRADAR&amp;cu=INR">Open UPI app</a>
+    <button class="btn sun" type="button" onclick="document.getElementById('payment-qr-dialog').close()">Close</button>
+  </div>
 </dialog>
 
 <section class="contact" id="contact">
@@ -799,6 +805,20 @@ function route(){
 }
 // Explicitly handle the Payment menu route so it remains visible in the single-page navigation.
 document.querySelectorAll('a[href="#payment"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();if(location.hash!=='#payment'){history.pushState(null,'','#payment');}document.querySelector('.hero').hidden=true;document.querySelector('main').hidden=false;document.querySelector('main').style.display='';document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id==='payment');});document.getElementById('bc').hidden=false;document.getElementById('bc').innerHTML='<ol><li><a href="#top">Home</a></li><li aria-current="page">Payment</li></ol>';document.title='Payment | Webly';document.getElementById('payment').scrollIntoView({behavior:'smooth',block:'start'});});});
+/* Make each plan payment button open a working, amount-specific QR payment window. */
+document.querySelectorAll('.pricing-pay').forEach(function(button){
+  button.addEventListener('click',function(e){
+    e.preventDefault();
+    var url=new URL(button.href);
+    var amount=url.searchParams.get('am')||'';
+    var upi='upi://pay?pa=9986130409%40axl&pn=BASAVARAJ%20RAMARAO%20BIRADAR&am='+encodeURIComponent(amount)+'&cu=INR';
+    var payload=upi;
+    document.getElementById('payment-dialog-amount').textContent='Pay ₹'+amount+' as your 50% deposit';
+    document.getElementById('payment-dialog-qr').src='https://api.qrserver.com/v1/create-qr-code/?size=900x900&margin=2&data='+encodeURIComponent(payload);
+    document.getElementById('payment-dialog-upi').href=upi;
+    document.getElementById('payment-qr-dialog').showModal();
+  });
+});
 window.addEventListener('hashchange',route);
 route();
 prev(0);
