@@ -173,8 +173,9 @@ table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1.5p
 @media(max-width:600px){.footer-links{grid-template-columns:1fr 1fr}.footer-links a{font-size:15px;padding:10px;min-height:54px}}
 @media(max-width:380px){.footer-links{grid-template-columns:1fr}}
 
-main>section{display:none}
-main>section.on{display:block;padding-top:28px}
+main>section{display:block}
+main>section.on{display:block;padding-top:64px}
+#hub{display:none!important}
 .bc{padding-top:6px;padding-bottom:4px;font-size:15px;color:var(--muted)}
 .bc ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0}
 .bc li+li::before{content:"/";margin-right:6px;opacity:.6}
@@ -333,6 +334,72 @@ button,input,select,textarea{font:inherit}
 #payment-qr-dialog::backdrop{background:rgba(10,14,35,.82)}
 #payment-qr-dialog img{display:block;width:min(78vw,480px);height:auto;margin:0 auto 14px}
 @media(max-width:700px){.payment-panel{grid-template-columns:1fr;gap:20px}.payment-qr{max-width:280px}}
+
+/* Webly studio redesign */
+:root{--ink:#101323;--bg:#f7f7f4;--card:#fff;--line:#e6e5df;--muted:#686b75;--cobalt:#5b48ed;--sun:#d9fb67;--soft:#efefff;--accent:#5b48ed}
+body{background:var(--bg);color:var(--ink)}
+.preview-strip{background:#171725;color:#f8f8f5;padding:9px 18px;font-size:12px}
+.preview-strip a{color:var(--sun)}
+.nav-shell{position:sticky;top:0;z-index:30;background:rgba(247,247,244,.92);backdrop-filter:blur(18px)}
+.logo{font-size:30px}
+nav ul{gap:clamp(16px,2.5vw,34px)}
+nav ul a{font-size:14px;color:#42434c}
+nav>.btn{border-radius:999px;background:var(--ink);border-color:var(--ink);padding:12px 21px}
+.hero{padding:clamp(55px,8vw,112px) 0 75px;overflow:hidden}
+.hero .grid{max-width:1280px;grid-template-columns:1.04fr .96fr;gap:clamp(32px,6vw,88px)}
+.hero h1{font-size:clamp(48px,6.4vw,88px);line-height:.99;letter-spacing:-.065em;max-width:760px}
+.hero p.lead{font-size:clamp(18px,1.7vw,21px);color:#62636d;line-height:1.55;max-width:520px}
+.preview-stamp{background:#fff;border:1px solid #e6e5df;box-shadow:0 12px 36px #1c1c2510;border-radius:16px;max-width:500px}
+.preview-stamp>span{background:var(--sun);color:#171725}
+.preview-stamp .limited-tag{background:#171725;color:var(--sun)}
+.btn{border-radius:999px;background:var(--cobalt);border-color:var(--cobalt);padding:14px 24px}
+.btn.alt{border-color:#c8c7c2;color:var(--ink)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#171725}
+.mock{border:1px solid #d9d8d2;border-radius:22px;box-shadow:0 35px 90px #1c1c251c;transform:rotate(1.5deg);animation:showcaseFloat 6s ease-in-out infinite}
+.mock .top{background:#f0f0ec;border-bottom:1px solid #deded7}
+@keyframes showcaseFloat{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-13px) rotate(-.5deg)}}
+.showcase-section{padding:95px 0 105px;background:#171725;color:#f7f7f4;overflow:hidden}
+.showcase-wrap{max-width:1320px;margin:auto;padding:0 clamp(18px,4vw,50px)}
+.showcase-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:35px}
+.showcase-heading h2{font-size:clamp(36px,5vw,58px);max-width:700px;letter-spacing:-.045em;margin:13px 0}
+.showcase-heading p{color:#b8b8c4;max-width:600px;margin:0;font-size:17px}
+.eyebrow{color:var(--sun);font-size:11px;font-weight:800;letter-spacing:.16em}
+.slider-controls{display:flex;gap:9px;flex:0 0 auto}
+.slide-arrow{width:48px;height:48px;border:1px solid #565665;border-radius:50%;background:transparent;color:#fff;font-size:22px;cursor:pointer;transition:.2s}
+.slide-arrow:hover{background:var(--sun);color:#171725;border-color:var(--sun);transform:translateY(-2px)}
+.project-track{display:grid;grid-auto-columns:minmax(300px,calc(50% - 12px));grid-auto-flow:column;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 2px 22px;scroll-behavior:smooth}
+.project-track::-webkit-scrollbar{display:none}
+.project-card{min-width:0;scroll-snap-align:start;background:#232331;border:1px solid #393947;border-radius:20px;overflow:hidden;transition:transform .35s,border-color .35s}
+.project-card:hover{transform:translateY(-7px);border-color:#7770ef}
+.project-preview{height:310px;position:relative;background:#ececf2;overflow:hidden}
+.project-preview iframe{width:150%;height:150%;border:0;transform:scale(.6667);transform-origin:top left;background:#fff;pointer-events:none}
+.project-float{position:absolute;z-index:2;background:var(--sun);color:#171725;padding:8px 13px;border-radius:999px;font-size:11px;font-weight:800;box-shadow:0 8px 24px #0002;animation:badgeDrift 4.5s ease-in-out infinite}
+.float-one{top:20px;right:18px}.float-two{bottom:20px;left:18px;animation-delay:-2s}
+@keyframes badgeDrift{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.project-meta{display:flex;align-items:end;justify-content:space-between;gap:16px;padding:22px}
+.project-type{font-size:10px;letter-spacing:.12em;color:var(--sun);font-weight:800}
+.project-meta h3{font-size:24px;margin:8px 0}
+.project-meta p{font-size:14px;color:#b8b8c4;margin:0;max-width:390px}
+.project-link{flex:0 0 auto;color:var(--sun);font-weight:800;text-decoration:none;font-size:14px}
+.showcase-foot{display:flex;align-items:center;justify-content:space-between;gap:20px;color:#a6a6b4;font-size:12px;padding-top:8px}
+.slider-progress{width:150px;height:3px;background:#454553;border-radius:99px;overflow:hidden}
+.slider-progress span{display:block;width:25%;height:100%;background:var(--sun);transition:width .3s}
+section{padding:82px 0}
+h2{letter-spacing:-.045em}
+.sub{color:#666873;font-size:17px}
+.box{border:1px solid #e4e3dd;border-radius:18px;box-shadow:0 6px 24px #19192308}
+.box:hover{transform:translateY(-3px);transition:transform .2s,border-color .2s;border-color:#b8b2ff}
+.band{background:#efeff8}
+.plan.hl{border-color:var(--cobalt)}
+.contact{background:#171725}
+footer{background:#f0f0ec;padding:42px 0 35px}
+#hub{display:none!important}
+main>section{display:block!important}
+#work{scroll-margin-top:90px}
+@media(max-width:900px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:55px}.pv{max-width:720px}.showcase-heading{align-items:start;flex-direction:column}.project-track{grid-auto-columns:minmax(270px,82%)}}
+@media(max-width:600px){.showcase-section{padding:65px 0}.project-preview{height:245px}.project-meta{padding:17px;align-items:start;flex-direction:column}.showcase-foot{align-items:start;flex-direction:column}.hero h1{font-size:clamp(42px,12vw,58px)}.mock{animation:none}}
+@media(prefers-reduced-motion:reduce){.mock,.project-float{animation:none}.project-track{scroll-behavior:auto}.project-card{transition:none}}
+
 </style>
   <link rel="icon" type="image/svg+xml" href="/webly/favicon.svg?v=2">
 <link rel="shortcut icon" href="/webly/favicon.svg?v=2">
@@ -368,16 +435,7 @@ button,input,select,textarea{font:inherit}
       <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#2740E8"/><path d="M11 21 L21 46 L32 27 L42 46 L51 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="52" cy="15" r="6.5" fill="#FFB627"/></svg>
       webly
     </a>
-    <ul>
-      <li><a href="#preview-request">₹10 limited preview</a></li>
-      <li><a href="#services">Services</a></li>
-      <li><a href="#industries">Industries</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="#payment">Payment</a></li>
-      <li><a href="#custom-advanced">Advanced projects</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#guides">Guides</a></li>
-    </ul>
+    <ul class="primary-nav"><li><a href="#work">Our work</a></li><li><a href="#services">Services</a></li><li><a href="#process">Process</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#about">About</a></li></ul>
     <a class="btn sun" href="#quote">Get a free quote</a>
   </nav>
 </div>
@@ -385,14 +443,14 @@ button,input,select,textarea{font:inherit}
 <header class="hero" id="top">
   <div class="wrap grid">
     <div>
-      <h1>Websites that bring local customers through the door.</h1>
+      <h1>We build websites that make your business look its best.</h1>
       <div class="preview-stamp"><span>JUST ₹10</span><strong><span class="limited-tag">Limited-edition launch offer</span> See YOUR business with its own website.</strong><small>A personalised website preview, made for your business.</small></div>
-      <p class="lead">Webly designs fast, mobile-friendly websites for shops, clinics, salons, cafés and tutors, with ordering features and enquiries by email.</p>
+      <p class="lead">Thoughtful design. Smooth interactions. Clear paths to enquiries and orders. Webly creates polished, mobile-first websites for ambitious businesses across India.</p>
       <div class="btns">
-        <a class="btn" href="#preview-request">Get my website preview — ₹10</a>
-        <a class="btn alt" href="#quote">Get a free quote</a>
+        <a class="btn" href="#work">Explore our work ↓</a>
+        <a class="btn alt" href="#contact">Start a project</a>
       </div>
-      <p class="for">Based in India. Clear prices in rupees, no hidden costs.</p>
+      <p class="for">Independent web design studio · Bengaluru, India · Built for mobile first</p>
     </div>
     <div class="pv">
       <div class="tabs" id="tabs" role="tablist" aria-label="Preview a sample website"></div>
@@ -400,10 +458,21 @@ button,input,select,textarea{font:inherit}
       <p class="fine">Sample designs. Yours is built around your business.</p>
     </div>
   </div>
-<div class="wrap hub" id="hub"></div>
+<div class="wrap hub" id="hub" hidden></div>
   <div class="wrap"><div class="growth-banner" style="margin:28px 0 8px;padding:22px 26px;border-radius:18px;background:linear-gradient(110deg,#111936,#3048b8);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div style="max-width:720px"><span style="display:inline-block;background:#ffbd2e;color:#101735;font-weight:800;padding:4px 10px;border-radius:99px;font-size:12px">FOR ELIGIBLE SHOPS</span><h2 style="margin:10px 0 6px;color:#fff">Launch with 50% upfront through Webly Growth Partnership.</h2><p style="margin:0;color:#e5eaff">Flexible website payment options, an agreed order commission, and <strong>0% Webly cancellation commission for now.</strong> Eligibility and terms are confirmed in a written agreement.</p></div><a class="btn sun" style="white-space:nowrap" href="growth-partnership.html">Explore &amp; apply</a></div></div>
 </header>
 
+
+<section id="work" class="showcase-section">
+<div class="showcase-wrap">
+<div class="showcase-heading"><div><span class="eyebrow">SELECTED CONCEPTS</span><h2>Good work should speak for itself.</h2><p>Explore interactive website concepts created by Webly. These demonstrate our design and build capabilities; they are not claimed client endorsements.</p></div><div class="slider-controls"><button type="button" class="slide-arrow" id="work-prev" aria-label="Previous projects">←</button><button type="button" class="slide-arrow" id="work-next" aria-label="Next projects">→</button></div></div>
+<div class="project-track" id="project-track">
+<article class="project-card"><div class="project-preview"><iframe src="advanced-demo.html" title="Webly advanced business website concept" loading="lazy"></iframe><span class="project-float float-one">Made for mobile</span><span class="project-float float-two">Custom design</span></div><div class="project-meta"><div><span class="project-type">BUSINESS WEBSITE · CONCEPT DEMO</span><h3>Modern business website</h3><p>A polished multi-section website with clear navigation and strong calls to action.</p></div><a href="advanced-demo.html" target="_blank" rel="noopener" class="project-link">Explore ↗</a></div></article>
+<article class="project-card"><div class="project-preview"><iframe src="premium-demo.html" title="Webly premium website concept" loading="lazy"></iframe><span class="project-float float-one">Premium feel</span><span class="project-float float-two">Responsive layout</span></div><div class="project-meta"><div><span class="project-type">PREMIUM WEBSITE · CONCEPT DEMO</span><h3>Premium digital experience</h3><p>Richer visual storytelling, detailed sections and a more expressive brand presentation.</p></div><a href="premium-demo.html" target="_blank" rel="noopener" class="project-link">Explore ↗</a></div></article>
+<article class="project-card"><div class="project-preview"><iframe src="bespoke-demo.html" title="Webly bespoke website concept" loading="lazy"></iframe><span class="project-float float-one">Bespoke build</span><span class="project-float float-two">Custom features</span></div><div class="project-meta"><div><span class="project-type">BESPOKE WEBSITE · CONCEPT DEMO</span><h3>Advanced custom website</h3><p>A tailored concept for businesses that need custom layouts and workflows.</p></div><a href="bespoke-demo.html" target="_blank" rel="noopener" class="project-link">Explore ↗</a></div></article>
+<article class="project-card"><div class="project-preview"><iframe src="deepa.html" title="Webly retail shop website concept" loading="lazy"></iframe><span class="project-float float-one">Retail concept</span><span class="project-float float-two">Shop-ready layout</span></div><div class="project-meta"><div><span class="project-type">RETAIL WEBSITE · CONCEPT DEMO</span><h3>Retail storefront concept</h3><p>A shop-focused presentation designed to make products and customer actions easy to find.</p></div><a href="deepa.html" target="_blank" rel="noopener" class="project-link">Explore ↗</a></div></article>
+</div><div class="showcase-foot"><span>Concept work · No invented client ratings or testimonials</span><div class="slider-progress"><span id="work-progress"></span></div></div>
+</div></section>
 <nav class="bc wrap" id="bc" aria-label="Breadcrumb" hidden></nav>
 <main>
 <section id="services">
@@ -799,11 +868,11 @@ function crumbs(h,p,sc){
 document.getElementById('hub').innerHTML='<h2>Explore Webly</h2><div class="svc">'+Object.keys(SEC).map(function(k){return '<a class="box" href="#'+k+'"><h3>'+SEC[k][0]+'</h3><p>'+SEC[k][1]+'</p></a>'}).join('')+'</div>';
 var v=document.getElementById('view'),keys=Object.keys(P);
 function links(skip){return keys.filter(function(k){return k!==skip}).map(function(k){return '<a href="'+(k==='growth-partnership'?'growth-partnership.html':'#'+k)+'">'+P[k].n+'</a>'}).join('')}
-document.getElementById('fl').innerHTML='<section class="footer-group" aria-labelledby="footer-main-pages"><h3 id="footer-main-pages">Main website pages</h3><div class="footer-links">'+Object.keys(SEC).map(function(k){return '<a href="#'+k+'">'+SEC[k][0]+'</a>'}).join('')+'</div></section><section class="footer-group" aria-labelledby="footer-special-pages"><h3 id="footer-special-pages">Specialist pages</h3><div class="footer-links">'+keys.map(function(k){return '<a href="'+(k==='growth-partnership'?'growth-partnership.html':'#'+k)+'">'+P[k].n+'</a>'}).join('')+'</div></section>';
+document.getElementById('fl').innerHTML='<section class="footer-group" aria-labelledby="footer-main-pages"><h3 id="footer-main-pages">Explore</h3><div class="footer-links"><a href="#work">Selected work</a><a href="#services">Services</a><a href="#process">Our process</a><a href="#pricing">Pricing</a><a href="#faq">FAQs</a><a href="#contact">Contact</a><a href="website-design-bengaluru.html">Website design in Bengaluru</a><a href="growth-partnership.html">Growth Partnership</a></div></section>';
 function route(){
   var h=location.hash.slice(1),p=P[h],sc=SEC[h],home=!p&&!sc,bc=document.getElementById('bc');
-  document.querySelector('.hero').hidden=!home;
-  document.querySelector('main').hidden=!!p||!sc;document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id===h)});bc.hidden=home;if(!home)bc.innerHTML=crumbs(h,p,sc);
+  document.querySelector('.hero').hidden=!!p;
+  document.querySelector('main').hidden=!!p;document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id===h)});bc.hidden=true;
   v.hidden=!p;
   v.style.display=p?'block':'none';
   document.querySelector('main').style.display=p?'none':'';
@@ -841,6 +910,13 @@ document.querySelectorAll('.pricing-pay').forEach(function(button){
     document.getElementById('payment-qr-dialog').showModal();
   });
 });
+
+var workTrack=document.getElementById('project-track'),workProgress=document.getElementById('work-progress');
+function updateWorkProgress(){if(!workTrack||!workProgress)return;var max=workTrack.scrollWidth-workTrack.clientWidth;var pct=max>0?Math.max(25,(workTrack.scrollLeft/max)*75+25):100;workProgress.style.width=Math.min(100,pct)+'%';}
+document.getElementById('work-prev')?.addEventListener('click',function(){workTrack.scrollBy({left:-Math.max(300,workTrack.clientWidth*.72),behavior:'smooth'});});
+document.getElementById('work-next')?.addEventListener('click',function(){workTrack.scrollBy({left:Math.max(300,workTrack.clientWidth*.72),behavior:'smooth'});});
+workTrack?.addEventListener('scroll',updateWorkProgress,{passive:true});window.addEventListener('resize',updateWorkProgress);updateWorkProgress();
+
 window.addEventListener('hashchange',route);
 route();
 prev(0);
