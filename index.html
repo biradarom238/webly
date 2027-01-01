@@ -401,6 +401,26 @@ main>section{display:block!important}main>section.on{display:block}
 @media(prefers-reduced-motion:reduce){.mock,.project-float{animation:none}.project-track{scroll-behavior:auto}.project-card{transition:none}}
 
 
+
+/* Capsley-inspired agency presentation, adapted to Webly's orange identity */
+.hero-eyebrow{margin:0 0 18px;color:#C65F00;font-size:11px;font-weight:900;letter-spacing:.17em}
+.hero h1{max-width:780px}
+.hero .for{font-weight:600}
+.audience-section{padding:88px 0 96px;background:#fff}
+.audience-heading{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:end;margin-bottom:30px}
+.audience-heading h2{max-width:760px;margin-top:12px}
+.audience-heading>p{max-width:440px;margin:0 0 5px;color:var(--muted);font-size:17px}
+.audience-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.audience-card{position:relative;min-height:250px;padding:24px 20px 22px;border:1px solid var(--line);border-radius:18px;background:#FFFCF7;display:flex;flex-direction:column;align-items:flex-start;transition:transform .22s,border-color .22s,box-shadow .22s}
+.audience-card:hover{transform:translateY(-5px);border-color:#E87900;box-shadow:0 16px 34px rgba(111,67,15,.09)}
+.audience-no{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#FFF0D9;color:#C65F00;font-size:13px;font-weight:900;margin-bottom:22px}
+.audience-card h3{font-size:22px;margin-bottom:9px}
+.audience-card p{font-size:15px;line-height:1.55;color:var(--muted);margin:0 0 18px}
+.audience-card a{margin-top:auto;color:#C65F00;font-weight:800;font-size:14px;text-decoration:none}
+.audience-card a:hover{text-decoration:underline}
+@media(max-width:900px){.audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.audience-heading{grid-template-columns:1fr;gap:12px}}
+@media(max-width:600px){.audience-section{padding:58px 0}.audience-grid{grid-template-columns:1fr}.audience-card{min-height:0;padding:20px}.audience-no{margin-bottom:15px}.hero-eyebrow{font-size:10px;line-height:1.5}}
+
 /* Final Webly orange interface palette; keep the logo mark blue */
 :root{--cobalt:#F28C00;--sun:#FFB627;--accent:#E87900;--soft:#FFF0D9;--line:#F1D9B8;--muted:#765C40}
 .btn:not(.alt){background:#E87900;border-color:#E87900;color:#fff}
@@ -453,9 +473,10 @@ nav a:not(.logo):hover,.footer-links a:hover{color:#C65F00}
 <header class="hero" id="top">
   <div class="wrap grid">
     <div>
-      <h1>We build websites that make your business look its best.</h1>
+      <p class="eyebrow hero-eyebrow">WEBSITE DESIGN · DIGITAL GROWTH · BUILT FOR BUSINESS</p>
+      <h1>Let’s grow your business with a website that works.</h1>
       <div class="preview-stamp"><span>JUST ₹10</span><strong><span class="limited-tag">Limited-edition launch offer</span> See YOUR business with its own website.</strong><small>A personalised website preview, made for your business.</small></div>
-      <p class="lead">Thoughtful design. Smooth interactions. Clear paths to enquiries and orders. Webly creates polished, mobile-first websites for ambitious businesses across India.</p>
+      <p class="lead">From a first online presence to a complete digital storefront, Webly brings design, useful features and ongoing support together in one place. Give customers a clearer way to discover your business, explore what you offer and get in touch.</p>
       <div class="btns">
         <a class="btn" href="#work">Explore our work ↓</a>
         <a class="btn alt" href="#contact">Start a project</a>
@@ -483,6 +504,20 @@ nav a:not(.logo):hover,.footer-links a:hover{color:#C65F00}
 <article class="project-card"><div class="project-preview"><iframe src="deepa.html" title="Webly retail shop website concept" loading="lazy"></iframe><span class="project-float float-one">Retail concept</span><span class="project-float float-two">Shop-ready layout</span></div><div class="project-meta"><div><span class="project-type">RETAIL WEBSITE · CONCEPT DEMO</span><h3>Retail storefront concept</h3><p>A shop-focused presentation designed to make products and customer actions easy to find.</p></div><a href="deepa.html" target="_blank" rel="noopener" class="project-link">Explore ↗</a></div></article>
 </div><div class="showcase-foot"><div class="slider-progress"><span id="work-progress"></span></div></div>
 </div></section>
+<section class="audience-section" id="who-we-help">
+  <div class="wrap">
+    <div class="audience-heading">
+      <div><span class="eyebrow">WHO WE WORK WITH</span><h2>Whatever stage your business is at, let’s build its next step.</h2></div>
+      <p>Whether you are starting with an idea or ready to serve more customers, we shape the website around what your business needs.</p>
+    </div>
+    <div class="audience-grid">
+      <article class="audience-card"><span class="audience-no">01</span><h3>New ideas &amp; startups</h3><p>Launch with a clear identity, a professional first impression and a simple way for people to contact you.</p><a href="#quote">Build your first website ↗</a></article>
+      <article class="audience-card"><span class="audience-no">02</span><h3>Local businesses</h3><p>Help nearby customers find your location, check your services and reach you on WhatsApp.</p><a href="#industries">Explore business types ↗</a></article>
+      <article class="audience-card"><span class="audience-no">03</span><h3>Shops &amp; retailers</h3><p>Show products, share prices and make it easier for customers to place an order.</p><a href="#online-ordering">Explore online ordering ↗</a></article>
+      <article class="audience-card"><span class="audience-no">04</span><h3>Growing businesses</h3><p>Add booking, catalogues, payments and custom features as your business grows.</p><a href="#custom-advanced">Explore advanced websites ↗</a></article>
+    </div>
+  </div>
+</section>
 <nav class="bc wrap" id="bc" aria-label="Breadcrumb" hidden></nav>
 <main>
 <section id="services">
