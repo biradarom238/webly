@@ -423,21 +423,27 @@ main>section{display:block!important}main>section.on{display:block}
 @media(max-width:900px){.audience-grid{grid-template-columns:1fr 1fr}.audience-heading{grid-template-columns:1fr;gap:12px}}
 @media(max-width:600px){.audience-section{padding:58px 0}.audience-grid{grid-template-columns:1fr}.audience-card{min-height:0;padding:20px 4px 22px 48px}.audience-card:hover{padding-left:54px}.audience-no{top:21px}.hero-eyebrow{font-size:10px;line-height:1.5}.hero .mock{box-shadow:8px 10px 0 #F6D7AD}}
 
-/* Restore the original Webly blue, navy and warm-yellow look from the reference.
-   Keep the current one-page scrolling layout and sticky navigation unchanged. */
-:root{--cobalt:#293FE8;--sun:#FFB627;--ink:#101323;--bg:#F7F8FC;--card:#FFFFFF;--line:#E3E6F0;--muted:#626B80;--accent:#293FE8;--soft:#EEF0FF}
+/* Original Webly palette: royal blue, warm yellow, navy and a light background.
+   Preserve the one-page scrolling layout and sticky navigation. */
+:root{color-scheme:light;--cobalt:#293FE8;--sun:#FFB627;--ink:#101323;--bg:#F7F8FC;--card:#FFFFFF;--line:#E3E6F0;--muted:#626B80;--accent:#293FE8;--soft:#EEF0FF}
 .nav-shell{background:rgba(247,248,252,.96);border-color:#E3E6F0}
-.preview-strip{background:#FFB627;color:#101323}
-.preview-strip a{color:#101323}
+.preview-strip{background:#FFB627!important;color:#101323!important}
+.preview-strip a{color:#101323!important}
+.btn:not(.alt){background:#293FE8;border-color:#293FE8;color:#fff}
+.btn.sun,.mock .pill{background:#FFB627;border-color:#FFB627;color:#101323}
 .hero-eyebrow{color:#293FE8}
-.audience-section{background:#F7F8FC;border-color:#E3E6F0}
-.audience-card:hover{border-color:#293FE8}
-.audience-no{background:#293FE8;color:#fff}
+.hero .mock{box-shadow:16px 18px 0 #FFB627}
+.audience-section{background:#FFF8E8;border-color:#F1DCA9}
+.audience-grid{border-color:#172044}
+.audience-card{border-color:#EAD9B3}
+.audience-card:hover{border-color:#FFB627}
+.audience-no{background:#FFB627;color:#101323}
 .audience-card a{color:#293FE8}
 .growth-banner{background:linear-gradient(110deg,#172044,#293FE8)!important}
-.contact{background:#293FE8;color:#fff}
+.contact{background:#172044;color:#fff}
 .contact .sub{color:#E7EAFE}
-.hero .mock{box-shadow:16px 18px 0 #FFB627}
+.band{background:#EEF0FF}
+:focus-visible{outline-color:#FFB627}
 @media(max-width:600px){.hero .mock{box-shadow:8px 10px 0 #FFB627}}
 </style>
   <link rel="icon" type="image/svg+xml" href="/webly/favicon.svg?v=2">
