@@ -394,7 +394,7 @@ h2{letter-spacing:-.045em}
 .contact{background:#171725}
 footer{background:#f0f0ec;padding:42px 0 35px}
 #hub{display:none!important}
-main>section{display:block!important}
+main>section{display:none}main>section.on{display:block}
 #work{scroll-margin-top:90px}
 @media(max-width:900px){.hero .grid{grid-template-columns:1fr}.hero{padding-top:55px}.pv{max-width:720px}.showcase-heading{align-items:start;flex-direction:column}.project-track{grid-auto-columns:minmax(270px,82%)}}
 @media(max-width:600px){.showcase-section{padding:65px 0}.project-preview{height:245px}.project-meta{padding:17px;align-items:start;flex-direction:column}.showcase-foot{align-items:start;flex-direction:column}.hero h1{font-size:clamp(42px,12vw,58px)}.mock{animation:none}}
@@ -872,7 +872,7 @@ document.getElementById('fl').innerHTML='<section class="footer-group" aria-labe
 function route(){
   var h=location.hash.slice(1),p=P[h],sc=SEC[h],home=!p&&!sc,bc=document.getElementById('bc');
   document.querySelector('.hero').hidden=!!p;
-  document.querySelector('main').hidden=!!p;document.querySelectorAll('main>section').forEach(function(x){x.classList.toggle('on',x.id===h)});bc.hidden=true;
+  document.querySelector('main').hidden=!!p;document.querySelectorAll('main>section').forEach(function(x){var show=home||x.id===h;x.classList.toggle('on',!home&&x.id===h);x.style.display=show?'block':'none'});bc.hidden=true;
   v.hidden=!p;
   v.style.display=p?'block':'none';
   document.querySelector('main').style.display=p?'none':'';
