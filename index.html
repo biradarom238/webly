@@ -447,6 +447,17 @@ main>section{display:block!important}main>section.on{display:block}
 .band{background:#EEF0FF}
 :focus-visible{outline-color:#FFB627}
 @media(max-width:600px){.hero .mock{box-shadow:8px 10px 0 #FFB627}}
+
+
+/* Object-by-object scroll storytelling: reveal elements, never whole page sections */
+.scroll-object{opacity:0;transform:perspective(900px) translate3d(0,34px,0) rotateX(7deg) scale(.975);filter:blur(5px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),filter .75s ease;transition-delay:var(--reveal-delay,0ms);transform-origin:50% 80%;backface-visibility:hidden;will-change:opacity,transform,filter}
+.scroll-object.is-visible{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0)}
+.scroll-object.reveal-turn{transform:perspective(900px) translate3d(0,20px,0) rotateY(-13deg) scale(.97)}
+.scroll-object.reveal-turn.is-visible{transform:perspective(900px) translate3d(0,0,0) rotateY(0) scale(1)}
+.hero h1.scroll-object{transition-duration:.95s}
+.project-card.scroll-object,.audience-card.scroll-object,.box.scroll-object,.plan.scroll-object,.work.scroll-object{transform:perspective(1000px) translateY(32px) rotateX(5deg) scale(.98)}
+.project-card.scroll-object.is-visible,.audience-card.scroll-object.is-visible,.box.scroll-object.is-visible,.plan.scroll-object.is-visible,.work.scroll-object.is-visible{transform:perspective(1000px) translateY(0) rotateX(0) scale(1)}
+@media(prefers-reduced-motion:reduce){.scroll-object,.scroll-object.is-visible,.scroll-object.reveal-turn,.scroll-object.reveal-turn.is-visible{opacity:1;transform:none;filter:none;transition:none;will-change:auto}}
 </style>
   <link rel="icon" type="image/svg+xml" href="/webly/favicon.svg?v=2">
 <link rel="shortcut icon" href="/webly/favicon.svg?v=2">
@@ -491,10 +502,10 @@ main>section{display:block!important}main>section.on{display:block}
 <header class="hero" id="top">
   <div class="wrap grid">
     <div>
-      <p class="eyebrow hero-eyebrow">A BETTER WAY TO SHOW UP ONLINE</p>
-      <h1>Your business deserves more than just a website.</h1>
-      <div class="preview-stamp"><span>JUST ₹10</span><strong><span class="limited-tag">Limited-edition launch offer</span> See YOUR business with its own website.</strong><small>A personalised website preview, made for your business.</small></div>
-      <p class="lead">From a first online presence to a complete digital storefront, Webly brings design, useful features and ongoing support together in one place. Give customers a clearer way to discover your business, explore what you offer and get in touch.</p>
+      <p class="eyebrow hero-eyebrow">WEBSITE DESIGN THAT MOVES BUSINESS FORWARD</p>
+      <h1>A better website. More reasons to choose you.</h1>
+      <div class="preview-stamp"><span>JUST ₹10</span><strong><span class="limited-tag">Limited-edition launch offer</span> See your business with a website of its own.</strong><small>A personalised preview, designed around your business.</small></div>
+      <p class="lead">Make it easier for customers to find you, understand what you offer and take the next step. Webly creates thoughtful, mobile-friendly websites with the design and useful features your business needs to grow.</p>
       <div class="btns">
         <a class="btn" href="#work">Explore our work ↓</a>
         <a class="btn alt" href="#contact">Start a project</a>
@@ -1092,5 +1103,18 @@ calc();
 })();
 </script>
 
+
+<script>
+/* Reveal individual content objects as they enter the viewport. */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var selectors=['.hero-eyebrow','.hero h1','.preview-stamp','.hero .lead','.hero .btns','.hero .mock','.hero .pv .fine','.growth-banner > div','.growth-banner > a','.showcase-heading > div','.showcase-heading .slider-controls','.project-card','.audience-heading > div','.audience-heading > p','.audience-card','.svc > *','.steps > li','.work > *','.ind > *','.plans > *','.quote > *','.tst > *','.about > *','details'];
+  var nodes=[];selectors.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(!el.classList.contains('scroll-object')){el.classList.add('scroll-object');nodes.push(el);}});});
+  nodes.forEach(function(el,index){el.style.setProperty('--reveal-delay',(index%4)*75+'ms');if(index%5===2)el.classList.add('reveal-turn');});
+  var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.14,rootMargin:'0px 0px -5% 0px'});
+  nodes.forEach(function(el){observer.observe(el);});
+})();
+</script>
 </body>
 </html>
