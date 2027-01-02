@@ -449,20 +449,28 @@ main>section{display:block!important}main>section.on{display:block}
 @media(max-width:600px){.hero .mock{box-shadow:8px 10px 0 #FFB627}}
 
 
-/* Object-by-object scroll storytelling: reveal elements, never whole page sections */
-.scroll-object{opacity:0;transform:perspective(900px) translate3d(0,34px,0) rotateX(7deg) scale(.975);filter:blur(5px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1),filter .75s ease;transition-delay:var(--reveal-delay,0ms);transform-origin:50% 80%;backface-visibility:hidden;will-change:opacity,transform,filter}
-.scroll-object.is-visible{opacity:1;transform:perspective(900px) translate3d(0,0,0) rotateX(0) scale(1);filter:blur(0)}
-.scroll-object.reveal-turn{transform:perspective(900px) translate3d(0,20px,0) rotateY(-13deg) scale(.97)}
-.scroll-object.reveal-turn.is-visible{transform:perspective(900px) translate3d(0,0,0) rotateY(0) scale(1)}
-.hero h1.scroll-object{transition-duration:.95s}
-.project-card.scroll-object,.audience-card.scroll-object,.box.scroll-object,.plan.scroll-object,.work.scroll-object{transform:perspective(1000px) translateY(32px) rotateX(5deg) scale(.98)}
-.project-card.scroll-object.is-visible,.audience-card.scroll-object.is-visible,.box.scroll-object.is-visible,.plan.scroll-object.is-visible,.work.scroll-object.is-visible{transform:perspective(1000px) translateY(0) rotateX(0) scale(1)}
-@media(prefers-reduced-motion:reduce){.scroll-object,.scroll-object.is-visible,.scroll-object.reveal-turn,.scroll-object.reveal-turn.is-visible{opacity:1;transform:none;filter:none;transition:none;will-change:auto}}
+
+/* Clear, varied object reveals: crisp from the first frame, never blurred */
+.scroll-object{opacity:0;filter:none!important;transition:opacity .65s ease,transform .8s cubic-bezier(.2,.75,.2,1);transition-delay:var(--reveal-delay,0ms);backface-visibility:hidden;will-change:opacity,transform}
+.scroll-object.is-visible{opacity:1;filter:none!important}
+.scroll-object.reveal-rise{transform:translate3d(0,38px,0)}
+.scroll-object.reveal-rise.is-visible{transform:translate3d(0,0,0)}
+.scroll-object.reveal-slide{transform:translate3d(-46px,0,0)}
+.scroll-object.reveal-slide.is-visible{transform:translate3d(0,0,0)}
+.scroll-object.reveal-flip{transform:perspective(900px) rotateY(-18deg) translateY(14px);transform-origin:left center}
+.scroll-object.reveal-flip.is-visible{transform:perspective(900px) rotateY(0) translateY(0)}
+.scroll-object.reveal-pop{transform:scale(.88)}
+.scroll-object.reveal-pop.is-visible{transform:scale(1)}
+.scroll-object.reveal-tilt{transform:perspective(900px) rotateX(12deg) translateY(24px)}
+.scroll-object.reveal-tilt.is-visible{transform:perspective(900px) rotateX(0) translateY(0)}
+.webly-contrast{padding:48px 0 24px}.contrast-intro{max-width:760px;margin:0 auto 28px;text-align:center}.contrast-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.045em;margin:12px 0}.contrast-intro p{color:var(--muted);font-size:16px}.contrast-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:18px;align-items:center}.contrast-card{padding:22px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 48px #1720440c}.contrast-after{border-color:#bfc8ff;box-shadow:0 20px 54px #293fe81a}.contrast-label{font-size:10px;letter-spacing:.15em;font-weight:900;color:#626b80}.contrast-after .contrast-label{color:var(--cobalt)}.mini-phone{max-width:340px;margin:16px auto 20px;padding:10px;border:1px solid #dfe3ed;border-radius:16px;background:#f7f8fc;box-shadow:0 10px 26px #17204412}.mini-top{height:26px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #e4e7ef;padding-bottom:7px}.mini-top i{width:6px;height:6px;border-radius:50%;background:#c3c8d4}.mini-top b{font-size:9px;margin-left:7px;color:#626b80}.mini-content{padding:13px 10px 10px}.mini-avatar{width:32px;height:32px;border-radius:10px;background:#e7e9ef;color:#7a8191;display:grid;place-items:center;font-weight:900;margin-bottom:10px}.mini-content strong{display:block;font-size:15px;color:#171b2b}.mini-content p{font-size:11px;color:#737b8d;margin:5px 0 10px}.mini-lines{display:grid;gap:6px}.mini-lines i{height:6px;border-radius:8px;background:#e0e4ec}.mini-lines i:nth-child(2){width:76%}.mini-lines i:nth-child(3){width:53%}.mini-chip{display:inline-block;margin-top:12px;padding:7px 10px;border-radius:99px;background:#e9ebf2;color:#687084;font-size:10px;font-weight:800}.mini-banner{padding:14px 10px;border-radius:9px;background:linear-gradient(120deg,#293fe8,#596cff);color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em;margin-bottom:12px}.contrast-after .mini-chip{background:#ffedc7;color:#805000}.contrast-card h3{font-size:20px;margin:0 0 6px}.contrast-card>p{font-size:14px;line-height:1.55;color:var(--muted);margin:0}.contrast-arrow{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);font-size:22px;font-weight:900}.webly-promise{display:flex;align-items:center;gap:16px;margin:28px 0 8px;padding:20px 24px;border:1px solid #e8d7ac;border-radius:18px;background:#fff8e8}.promise-mark{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:var(--sun);font-weight:900}.webly-promise strong{font-size:18px}.webly-promise p{margin:3px 0 0;color:#5f6370;font-size:14px}.webly-promise a{margin-left:auto;white-space:nowrap;color:var(--cobalt);font-weight:800;text-decoration:none}
+@media(max-width:700px){.contrast-grid{grid-template-columns:1fr}.contrast-arrow{margin:auto;transform:rotate(90deg)}.webly-promise{align-items:flex-start;flex-wrap:wrap}.webly-promise a{margin-left:54px}}
+@media(prefers-reduced-motion:reduce){.scroll-object,.scroll-object.is-visible{opacity:1;transform:none;filter:none;transition:none;will-change:auto}}
 </style>
   <link rel="icon" type="image/svg+xml" href="/webly/favicon.svg?v=2">
 <link rel="shortcut icon" href="/webly/favicon.svg?v=2">
 <meta name="description" content="Webly builds fast, mobile-friendly websites and online stores for shops, supermarkets, salons, clinics and local businesses across India. Get clear pricing, WhatsApp enquiries and ordering options.">
-<link rel="canonical" href="https://biradarom238.github.io/webly/">
+<link rel="canonical" href="https://weblywebsite.online/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Webly">
 <meta property="og:title" content="Webly | Professional Websites for Indian Businesses">
@@ -476,7 +484,7 @@ main>section{display:block!important}main>section.on{display:block}
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Webly",
-  "url": "https://biradarom238.github.io/webly/",
+  "url": "https://weblywebsite.online/",
   "email": "webly.designs1@gmail.com",
   "description": "Webly designs fast, mobile-friendly websites and online stores for shops, supermarkets, clinics, salons, cafes and tutors in India.",
   "areaServed": {"@type": "Country", "name": "India"},
@@ -520,6 +528,15 @@ main>section{display:block!important}main>section.on{display:block}
   </div>
 <div class="wrap hub" id="hub" hidden></div>
   <div class="wrap"><div class="growth-banner" style="margin:28px 0 8px;padding:22px 26px;border-radius:18px;background:linear-gradient(110deg,#B95700,#F28C00);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div style="max-width:720px"><span style="display:inline-block;background:#ffbd2e;color:#101735;font-weight:800;padding:4px 10px;border-radius:99px;font-size:12px">FOR ELIGIBLE SHOPS</span><h2 style="margin:10px 0 6px;color:#fff">Launch with 50% upfront through Webly Growth Partnership.</h2><p style="margin:0;color:#e5eaff">Flexible website payment options, an agreed order commission, and <strong>0% Webly cancellation commission for now.</strong> Eligibility and terms are confirmed in a written agreement.</p></div><a class="btn sun" style="white-space:nowrap" href="growth-partnership.html">Explore &amp; apply</a></div></div>
+  <div class="wrap"><section class="webly-contrast" aria-label="What changes with a Webly website">
+    <div class="contrast-intro"><span class="eyebrow">THE DIFFERENCE IS IN THE EXPERIENCE</span><h2>From “How do I find them?” to “There they are.”</h2><p>Your customers should not have to piece together your business from scattered posts and messages. Give them one clear place to discover you.</p></div>
+    <div class="contrast-grid">
+      <article class="contrast-card contrast-before"><span class="contrast-label">WITHOUT A WEBSITE</span><div class="mini-phone"><div class="mini-top"><i></i><i></i><i></i><b>Search results</b></div><div class="mini-content"><div class="mini-avatar">?</div><strong>Where can I find the details?</strong><p>Old posts · Missing prices · Multiple chats</p><div class="mini-lines"><i></i><i></i><i></i></div><span class="mini-chip">Still searching…</span></div></div><h3>Information scattered around</h3><p>Customers may need to search through posts or message you just to find basic details.</p></article>
+      <div class="contrast-arrow" aria-hidden="true">→</div>
+      <article class="contrast-card contrast-after"><span class="contrast-label">WITH WEBLY</span><div class="mini-phone"><div class="mini-top"><i></i><i></i><i></i><b>Your business</b></div><div class="mini-content"><div class="mini-banner">YOUR BUSINESS, CLEARLY PRESENTED</div><strong>Everything in one place.</strong><p>Services · Photos · Hours · Contact</p><div class="mini-lines"><i></i><i></i><i></i></div><span class="mini-chip">Ready to get in touch ↗</span></div></div><h3>A clearer path to choosing you</h3><p>Show what you offer, answer common questions and make it simple to call or enquire.</p></article>
+    </div>
+  </section></div>
+  <div class="wrap"><div class="webly-promise"><span class="promise-mark">✓</span><div><strong>No hidden fees. No guesswork.</strong><p>Webly shows you what you pay, what is included and what is optional. Your money. Your choice.</p></div><a href="#pricing">See clear pricing ↗</a></div></div>
 </header>
 
 
@@ -860,7 +877,7 @@ main>section{display:block!important}main>section.on{display:block}
       <div><label for="fn">Your name</label><input id="fn" autocomplete="name"></div>
       <div><label for="ft">Type of business</label><input id="ft" list="businessTypeOptionsMain" placeholder="Start typing to search business types" autocomplete="off"></div>
       <div><label for="fm">What do you need?</label><textarea id="fm" rows="3" placeholder="For example: a site with online ordering"></textarea></div>
-      <button class="btn sun" id="fs" type="button">Send by email</button>
+      <button class="btn sun" id="fs" type="button">Open email draft</button>
     </div>
     <div class="btns">
       
@@ -930,8 +947,17 @@ function prev(i){
 }
 document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)prev(+b.dataset.i)});
 document.getElementById("fs").addEventListener("click",function(){
-  var t="Hi Webly, I’m "+(document.getElementById("fn").value||"a business owner")+". Business: "+document.getElementById("ft").value+". "+document.getElementById("fm").value;
-  window.location.href="mailto:webly.designs1@gmail.com?subject="+encodeURIComponent("New Webly enquiry")+"&body="+encodeURIComponent(t);
+  var name=document.getElementById("fn").value.trim();
+  var business=document.getElementById("ft").value.trim();
+  var needs=document.getElementById("fm").value.trim();
+  if(!name||!business||!needs){
+    alert("Please fill in your name, business type and what you need before continuing.");
+    return;
+  }
+  var subject="New Webly enquiry";
+  var body="Hi Webly,\n\nMy name is "+name+".\nBusiness type: "+business+".\nWhat I need: "+needs+"\n\nPlease get back to me.\n";
+  var url="https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent("webly.designs1@gmail.com")+"&su="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+  window.open(url,"_blank","noopener");
 });
 var P={
 'web-design':{n:'Web design',t:'Website design for local businesses',l:'A website is a shop window that never closes. Webly designs clear, fast sites that explain what you do and make it easy to contact you.',s:[
@@ -1105,14 +1131,15 @@ calc();
 
 
 <script>
-/* Reveal individual content objects as they enter the viewport. */
+/* Reveal individual objects in varied, crisp motion as they enter view. */
 (function(){
   if(!('IntersectionObserver' in window))return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var selectors=['.hero-eyebrow','.hero h1','.preview-stamp','.hero .lead','.hero .btns','.hero .mock','.hero .pv .fine','.growth-banner > div','.growth-banner > a','.showcase-heading > div','.showcase-heading .slider-controls','.project-card','.audience-heading > div','.audience-heading > p','.audience-card','.svc > *','.steps > li','.work > *','.ind > *','.plans > *','.quote > *','.tst > *','.about > *','details'];
+  var selectors=['.hero-eyebrow','.hero h1','.preview-stamp','.hero .lead','.hero .btns','.hero .mock','.hero .pv .fine','.growth-banner > div','.growth-banner > a','.contrast-intro','.contrast-card','.webly-promise','.showcase-heading > div','.showcase-heading .slider-controls','.project-card','.audience-heading > div','.audience-heading > p','.audience-card','.svc > *','.steps > li','.work > *','.ind > *','.plans > *','.quote > *','.tst > *','.about > *','details'];
   var nodes=[];selectors.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(!el.classList.contains('scroll-object')){el.classList.add('scroll-object');nodes.push(el);}});});
-  nodes.forEach(function(el,index){el.style.setProperty('--reveal-delay',(index%4)*75+'ms');if(index%5===2)el.classList.add('reveal-turn');});
-  var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.14,rootMargin:'0px 0px -5% 0px'});
+  var types=['reveal-rise','reveal-slide','reveal-pop','reveal-flip','reveal-tilt'];
+  nodes.forEach(function(el,index){el.style.setProperty('--reveal-delay',(index%3)*65+'ms');el.classList.add(types[index%types.length]);});
+  var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.12,rootMargin:'0px 0px -4% 0px'});
   nodes.forEach(function(el){observer.observe(el);});
 })();
 </script>
