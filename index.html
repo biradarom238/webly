@@ -463,6 +463,19 @@ main>section{display:block!important}main>section.on{display:block}
 .scroll-object.reveal-pop.is-visible{transform:scale(1)}
 .scroll-object.reveal-tilt{transform:perspective(900px) rotateX(12deg) translateY(24px)}
 .scroll-object.reveal-tilt.is-visible{transform:perspective(900px) rotateX(0) translateY(0)}
+.scroll-object.reveal-swing{transform:perspective(900px) rotateZ(-7deg) translateY(22px);transform-origin:top left}
+.scroll-object.reveal-swing.is-visible{transform:perspective(900px) rotateZ(0) translateY(0)}
+.scroll-object.reveal-zoom{transform:perspective(900px) translateZ(-100px) scale(.82)}
+.scroll-object.reveal-zoom.is-visible{transform:perspective(900px) translateZ(0) scale(1)}
+.project-card,.audience-card,.box,.contrast-card,.plan{transition:transform .28s cubic-bezier(.2,.75,.2,1),box-shadow .28s ease,border-color .28s ease}
+.project-card:hover,.audience-card:hover,.box:hover,.contrast-card:hover,.plan:hover{transform:translateY(-5px);box-shadow:0 18px 42px #17204416;border-color:#b9c4ff}
+.quote .opt{border:1px solid transparent;border-radius:12px;padding:10px 12px;margin:5px 0;transition:transform .22s ease,background .22s ease,border-color .22s ease}
+.quote .opt:hover{transform:translateX(4px);border-color:var(--cobalt);background:#f7f8ff}
+.quote .opt:has(input:checked){background:#fff8e8;border-color:#e7b43b;box-shadow:inset 3px 0 #f3a900}
+.btn{transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);box-shadow:0 9px 22px #18204422;filter:saturate(1.08)}
+.btn:active{transform:translateY(1px) scale(.985)}
+
 .webly-contrast{padding:48px 0 24px}.contrast-intro{max-width:760px;margin:0 auto 28px;text-align:center}.contrast-intro h2{font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.045em;margin:12px 0}.contrast-intro p{color:var(--muted);font-size:16px}.contrast-grid{display:grid;grid-template-columns:1fr 48px 1fr;gap:18px;align-items:center}.contrast-card{padding:22px;border:1px solid var(--line);border-radius:22px;background:#fff;box-shadow:0 18px 48px #1720440c}.contrast-after{border-color:#bfc8ff;box-shadow:0 20px 54px #293fe81a}.contrast-label{font-size:10px;letter-spacing:.15em;font-weight:900;color:#626b80}.contrast-after .contrast-label{color:var(--cobalt)}.mini-phone{max-width:340px;margin:16px auto 20px;padding:10px;border:1px solid #dfe3ed;border-radius:16px;background:#f7f8fc;box-shadow:0 10px 26px #17204412}.mini-top{height:26px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #e4e7ef;padding-bottom:7px}.mini-top i{width:6px;height:6px;border-radius:50%;background:#c3c8d4}.mini-top b{font-size:9px;margin-left:7px;color:#626b80}.mini-content{padding:13px 10px 10px}.mini-avatar{width:32px;height:32px;border-radius:10px;background:#e7e9ef;color:#7a8191;display:grid;place-items:center;font-weight:900;margin-bottom:10px}.mini-content strong{display:block;font-size:15px;color:#171b2b}.mini-content p{font-size:11px;color:#737b8d;margin:5px 0 10px}.mini-lines{display:grid;gap:6px}.mini-lines i{height:6px;border-radius:8px;background:#e0e4ec}.mini-lines i:nth-child(2){width:76%}.mini-lines i:nth-child(3){width:53%}.mini-chip{display:inline-block;margin-top:12px;padding:7px 10px;border-radius:99px;background:#e9ebf2;color:#687084;font-size:10px;font-weight:800}.mini-banner{padding:14px 10px;border-radius:9px;background:linear-gradient(120deg,#293fe8,#596cff);color:#fff;font-size:9px;font-weight:900;letter-spacing:.08em;margin-bottom:12px}.contrast-after .mini-chip{background:#ffedc7;color:#805000}.contrast-card h3{font-size:20px;margin:0 0 6px}.contrast-card>p{font-size:14px;line-height:1.55;color:var(--muted);margin:0}.contrast-arrow{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:var(--ink);font-size:22px;font-weight:900}.webly-promise{display:flex;align-items:center;gap:16px;margin:28px 0 8px;padding:20px 24px;border:1px solid #e8d7ac;border-radius:18px;background:#fff8e8}.promise-mark{width:38px;height:38px;flex:0 0 auto;display:grid;place-items:center;border-radius:50%;background:var(--sun);font-weight:900}.webly-promise strong{font-size:18px}.webly-promise p{margin:3px 0 0;color:#5f6370;font-size:14px}.webly-promise a{margin-left:auto;white-space:nowrap;color:var(--cobalt);font-weight:800;text-decoration:none}
 @media(max-width:700px){.contrast-grid{grid-template-columns:1fr}.contrast-arrow{margin:auto;transform:rotate(90deg)}.webly-promise{align-items:flex-start;flex-wrap:wrap}.webly-promise a{margin-left:54px}}
 @media(prefers-reduced-motion:reduce){.scroll-object,.scroll-object.is-visible{opacity:1;transform:none;filter:none;transition:none;will-change:auto}}
@@ -726,37 +739,19 @@ main>section{display:block!important}main>section.on{display:block}
           <label class="opt"><span><input type="radio" name="tier" value="100000" data-t="Enterprise / bespoke project level (₹1,00,000)">₹1,00,000 — Enterprise / bespoke</span><span>₹1,00,000</span></label>
           <p class="fine">Choose one level instead of the page-count price above. Add-ons are included in the final estimate up to ₹1,00,000.</p>
         </fieldset>
-        <fieldset><legend>Add-ons</legend>
-          <label class="opt"><span><input type="checkbox" value="3000" data-t="WhatsApp ordering">WhatsApp ordering</span><span>+₹3,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="6000" data-t="online payments">Online payments (UPI, cards)</span><span>+₹6,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="2000" data-t="Hindi and English">Hindi and English versions</span><span>+₹2,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="2500" data-t="logo design">Logo design</span><span>+₹2,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="1000" data-t="Google Maps and reviews">Google Maps and reviews setup</span><span>+₹1,000</span></label>
-        
-          <label class="opt"><span><input type="checkbox" value="6000" data-t="Customer login portal">Customer login portal</span><span>+₹6,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="4000" data-t="Customer enquiry manager">Customer enquiry manager</span><span>+₹4,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="2500" data-t="Discount coupons">Discount coupons</span><span>+₹2,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="5000" data-t="Loyalty and rewards">Loyalty and rewards</span><span>+₹5,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="3500" data-t="Referral programme">Referral programme</span><span>+₹3,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="1500" data-t="Customer reviews">Customer reviews</span><span>+₹1,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="3500" data-t="Appointment booking">Appointment booking</span><span>+₹3,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="3000" data-t="Event registration">Event registration</span><span>+₹3,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="2500" data-t="Job application form">Job application form</span><span>+₹2,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="7500" data-t="Inventory dashboard">Inventory dashboard</span><span>+₹7,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="2500" data-t="Restaurant table requests">Restaurant table requests</span><span>+₹2,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="5000" data-t="Property listings">Property listings</span><span>+₹5,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="2000" data-t="SEO essentials">SEO essentials</span><span>+₹2,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="2500" data-t="Blog and news section">Blog and news section</span><span>+₹2,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="1500" data-t="Email newsletter signup">Email newsletter signup</span><span>+₹1,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="1500" data-t="Social media feed">Social media feed</span><span>+₹1,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="2000" data-t="Google Analytics setup">Google Analytics setup</span><span>+₹2,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="2500" data-t="Logo and brand kit">Logo and brand kit</span><span>+₹2,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="2000" data-t="Extra language">Extra language</span><span>+₹2,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="1500" data-t="Website backup setup">Website backup setup</span><span>+₹1,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="2500" data-t="Security hardening">Security hardening</span><span>+₹2,500</span></label>
-          <label class="opt"><span><input type="checkbox" value="2000" data-t="Website speed tune-up">Website speed tune-up</span><span>+₹2,000</span></label>
-          <label class="opt"><span><input type="checkbox" value="4000" data-t="Website migration">Website migration</span><span>+₹4,000</span></label>
-</fieldset>
+        <fieldset class="quote-addons"><legend>Choose the extras you actually need</legend>
+<p class="fine" style="margin:0 0 12px">A shorter list of popular, practical features. Select only what helps your business.</p>
+<label class="opt"><span><input type="checkbox" value="3000" data-t="WhatsApp ordering">WhatsApp ordering</span><span>+₹3,000</span></label>
+<label class="opt"><span><input type="checkbox" value="6000" data-t="online payments">Online payments (UPI, cards)</span><span>+₹6,000</span></label>
+<label class="opt"><span><input type="checkbox" value="2000" data-t="Hindi and English">Hindi and English versions</span><span>+₹2,000</span></label>
+<label class="opt"><span><input type="checkbox" value="2500" data-t="logo design">Logo design</span><span>+₹2,500</span></label>
+<label class="opt"><span><input type="checkbox" value="1000" data-t="Google Maps and reviews">Google Maps and reviews setup</span><span>+₹1,000</span></label>
+<label class="opt"><span><input type="checkbox" value="3500" data-t="Appointment booking">Appointment booking</span><span>+₹3,500</span></label>
+<label class="opt"><span><input type="checkbox" value="7500" data-t="Inventory dashboard">Inventory dashboard</span><span>+₹7,500</span></label>
+<label class="opt"><span><input type="checkbox" value="2000" data-t="SEO essentials">SEO essentials</span><span>+₹2,000</span></label>
+<label class="opt"><span><input type="checkbox" value="1500" data-t="Social media feed">Social media feed</span><span>+₹1,500</span></label>
+<label class="opt"><span><input type="checkbox" value="2000" data-t="Website speed tune-up">Website speed tune-up</span><span>+₹2,000</span></label>
+</fieldset>>
       </div>
       <aside class="sum" aria-live="polite">
         <h3>Your estimate</h3>
@@ -1135,9 +1130,9 @@ calc();
 (function(){
   if(!('IntersectionObserver' in window))return;
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var selectors=['.hero-eyebrow','.hero h1','.preview-stamp','.hero .lead','.hero .btns','.hero .mock','.hero .pv .fine','.growth-banner > div','.growth-banner > a','.contrast-intro','.contrast-card','.webly-promise','.showcase-heading > div','.showcase-heading .slider-controls','.project-card','.audience-heading > div','.audience-heading > p','.audience-card','.svc > *','.steps > li','.work > *','.ind > *','.plans > *','.quote > *','.tst > *','.about > *','details'];
+  var selectors=['.hero-eyebrow','.hero h1','.preview-stamp','.hero .lead','.hero .btns','.hero .mock','.hero .pv .fine','.growth-banner > div','.growth-banner > a','.contrast-intro','.contrast-card','.mini-phone','.webly-promise','.showcase-heading > *','.project-card','.project-meta > *','.audience-heading > *','.audience-card','.svc > *','.steps > li','.work > *','.ind > *','.plans > *','.plan h3','.plan .price','.plan ul li','.quote > *','.quote fieldset','.quote fieldset legend','.quote .opt','.sum > *','.webly-contrast','.rel a','.preview-card','.band .box','.cmp tr','.faq-item','details','.footer-group','.footer-links a'];
   var nodes=[];selectors.forEach(function(sel){document.querySelectorAll(sel).forEach(function(el){if(!el.classList.contains('scroll-object')){el.classList.add('scroll-object');nodes.push(el);}});});
-  var types=['reveal-rise','reveal-slide','reveal-pop','reveal-flip','reveal-tilt'];
+  var types=['reveal-rise','reveal-slide','reveal-pop','reveal-flip','reveal-tilt','reveal-swing','reveal-zoom'];
   nodes.forEach(function(el,index){el.style.setProperty('--reveal-delay',(index%3)*65+'ms');el.classList.add(types[index%types.length]);});
   var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.12,rootMargin:'0px 0px -4% 0px'});
   nodes.forEach(function(el){observer.observe(el);});
